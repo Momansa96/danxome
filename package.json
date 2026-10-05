@@ -1,0 +1,16 @@
+{
+  "name": "danxome",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verifier": "npm run lint && npm run test && npm run build && npm run typecheck"
+  }
+}

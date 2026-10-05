@@ -1,0 +1,172 @@
+/* Jetons de la charte graphique (cahier des charges, section 8). */
+:root {
+  --laterite: #9a3f1f; /* le mur, fond principal */
+  --ombre: #6b2912; /* creux des niches, barre d'onglets */
+  --argile: #c57443; /* la jarre, les reliefs clairs */
+  --kaolin: #f3e9d7; /* texte sur fond sombre, face des cartes */
+  --encre: #24120a; /* texte sur kaolin et sur argile */
+  --noir: #000; /* la tenture */
+  --indigo: #1e4aa8; /* niveau de la jarre, statut « attesté » */
+  --rouge: #c9281c; /* alerte, statut « inventé » */
+  --jaune: #f2b418; /* action principale, statut « tradition » */
+
+  /* Les polices définitives sont Andika et Gentium Book Plus (voir docs/POLICES.md). */
+  --police-interface: Andika, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --police-recit: 'Gentium Book Plus', Georgia, 'Times New Roman', serif;
+
+  --taille-1: 0.78125rem; /* 12,5 px */
+  --taille-2: 0.875rem; /* 14 px */
+  --taille-3: 1rem; /* 16 px */
+  --taille-4: 1.1875rem; /* 19 px, texte d'une carte */
+  --taille-5: 1.625rem; /* 26 px */
+  --taille-6: 3rem; /* 48 px */
+
+  --marge: 1.25rem;
+  --zone-tactile: 2.75rem; /* 44 px au moins */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-interface);
+  font-size: var(--taille-3);
+  line-height: 1.45;
+  background: var(--laterite);
+  color: var(--kaolin);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--jaune);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Les deux ambiances du jeu. */
+.mur {
+  background: var(--laterite);
+  color: var(--kaolin);
+}
+
+.tenture {
+  background: var(--noir);
+  color: var(--kaolin);
+}
+
+.recit {
+  font-family: var(--police-recit);
+}
+
+/* Page d'accueil provisoire. */
+.page {
+  min-height: 100dvh;
+  max-width: 32.5rem;
+  margin: 0 auto;
+  padding: var(--marge) 1.625rem 1.625rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.langues {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  font-size: var(--taille-2);
+}
+
+.langues a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  text-decoration: none;
+  opacity: 0.7;
+}
+
+.langues a[aria-current='page'] {
+  font-weight: bold;
+  opacity: 1;
+}
+
+.embleme {
+  width: 44%;
+  max-width: 11rem;
+  margin: 1.5rem auto 0;
+  display: block;
+}
+
+.accueil h1 {
+  font-size: var(--taille-6);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-top: 1.75rem;
+}
+
+.sous-titre {
+  font-size: 1.3125rem;
+  color: var(--jaune);
+  margin-top: 0.25rem;
+}
+
+.accroche {
+  margin-top: 0.875rem;
+  line-height: 1.5;
+}
+
+.chantier {
+  margin-top: auto;
+  padding-top: 2rem;
+  font-size: var(--taille-2);
+  opacity: 0.8;
+}
+
+/* Page de test des polices. */
+.essai {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: var(--kaolin);
+  color: var(--encre);
+  border-radius: 6px;
+}
+
+.essai h2 {
+  font-size: var(--taille-2);
+}
+
+.essai .mots {
+  font-size: 2.25rem;
+  line-height: 1.3;
+  margin-top: 0.5rem;
+}
+
+.essai .phrase {
+  font-size: var(--taille-4);
+  margin-top: 0.5rem;
+}
