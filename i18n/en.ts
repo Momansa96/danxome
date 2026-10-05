@@ -9,6 +9,27 @@ export const en: Dictionnaire = {
     'A narrative game about the kingdom of Danxomè: play the throne from 1625 to 1900, reign after reign.',
   chantier: 'The game is under construction. Planned release: 2 November 2026.',
   choixLangue: 'Language',
+  jeu: {
+    saison: 'season {saison} of {saisons}',
+    pause: 'Pause',
+    jarre: 'The jar',
+    niveauLu: '{niveau}: {valeur} out of 100',
+    bougera: 'This choice will move this level',
+    niveaux: {
+      armee: 'Army',
+      greniers: 'Granaries',
+      tresor: 'Treasury',
+      cour: 'Court',
+      ancetres: 'Ancestors',
+    },
+    consigneGlissement: 'Or swipe the card, left or right.',
+    retournerLaCarte: 'Turn the card over: history or legend?',
+    fins: {
+      accompli: 'Reign fulfilled',
+      brise: 'Reign broken',
+      deborde: 'Reign overflowed',
+    },
+  },
   polices: {
     titre: 'Font test',
     intro: 'The two words below must carry their accents right on the letter, with no offset.',

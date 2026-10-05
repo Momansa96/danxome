@@ -10,6 +10,7 @@ export default defineConfig({
       'i18n/**/*.test.ts',
       'scripts/**/*.test.ts',
       'content/**/*.test.ts',
+      'components/**/*.test.tsx',
       'tests/**/*.test.ts',
     ],
   },

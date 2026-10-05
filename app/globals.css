@@ -170,3 +170,162 @@ a {
   font-size: var(--taille-4);
   margin-top: 0.5rem;
 }
+
+/* ------------------------------------------------------------------------- *
+ * Écran de jeu (E-03), habillage brut.
+ *
+ * Volontairement minimal : la charte complète et les deux couleurs que la maquette
+ * ajoute (fond de niche, puits de la jarre) attendent l'arbitrage des quatre écarts
+ * relevés dans docs/PLAN-DE-DEV.md. Rien ici n'introduit de jeton hors charte.
+ * ------------------------------------------------------------------------- */
+
+.jeu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--marge);
+  min-height: 100vh;
+  padding: 0.75rem var(--marge) var(--marge);
+}
+
+.jeu-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--taille-1);
+}
+
+.jeu-regne {
+  margin: 0;
+}
+
+.jeu-regne strong {
+  font-size: var(--taille-3);
+}
+
+.jeu-fin {
+  margin: auto 0;
+  text-align: center;
+  font-size: var(--taille-5);
+}
+
+/* La jarre : un bandeau d'argile à cinq trous où l'eau monte. */
+.jarre {
+  display: flex;
+  justify-content: space-around;
+  gap: 0.25rem;
+  padding: 1.125rem 0.75rem 0.75rem;
+  border-radius: 0.625rem 0.625rem 2.125rem 2.125rem;
+  background: var(--argile);
+  color: var(--encre);
+  box-shadow: 0 0.3125rem 0 var(--ombre);
+  font-size: var(--taille-1);
+  font-weight: 700;
+}
+
+.jarre-niveau {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.jarre-bougera {
+  position: absolute;
+  top: -0.75rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--jaune);
+}
+
+.jarre-trou {
+  position: relative;
+  width: 2.875rem;
+  height: 2.875rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--encre);
+}
+
+.jarre-eau {
+  position: absolute;
+  inset: auto 0 0;
+  background: var(--indigo);
+}
+
+.jarre-trou--alerte .jarre-eau {
+  background: var(--rouge);
+}
+
+/* La carte, posée dans une niche en creux dans le mur. */
+.carte {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.875rem;
+  padding: 1.5rem 0 0;
+  border-radius: 0.375rem;
+  background: var(--ombre);
+  box-shadow: inset 0 0.5625rem 0 rgb(0 0 0 / 30%);
+  touch-action: pan-y;
+  transition: transform 120ms ease-out;
+}
+
+.carte-parole {
+  padding: 1rem 1.25rem 1.125rem;
+  background: var(--kaolin);
+  color: var(--encre);
+}
+
+.carte-conseiller {
+  margin: 0 0 0.375rem;
+  color: var(--ombre);
+  font-size: var(--taille-1);
+  font-weight: 700;
+}
+
+.carte-texte {
+  margin: 0;
+  font-size: var(--taille-4);
+  line-height: 1.4;
+}
+
+.carte-choix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0 0.75rem;
+}
+
+.carte-consigne {
+  margin: 0;
+  padding: 0 0.75rem 0.875rem;
+  font-size: var(--taille-1);
+  text-align: center;
+}
+
+.bouton {
+  min-height: var(--zone-tactile);
+  padding: 0.5rem 0.375rem;
+  border: 0;
+  border-radius: 0.5rem;
+  font-family: var(--police-interface);
+  font-size: var(--taille-2);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.bouton--contour {
+  border: 2px solid var(--kaolin);
+  background: transparent;
+  color: var(--kaolin);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carte {
+    transition: none;
+  }
+}

@@ -6,6 +6,29 @@ export interface Dictionnaire {
   description: string;
   chantier: string;
   choixLangue: string;
+  jeu: {
+    /** « saison {saison} sur {saisons} ». Les accolades sont remplacées à l'affichage. */
+    saison: string;
+    pause: string;
+    jarre: string;
+    /** « {niveau} : {valeur} sur 100 », pour le lecteur d'écran. */
+    niveauLu: string;
+    bougera: string;
+    niveaux: {
+      armee: string;
+      greniers: string;
+      tresor: string;
+      cour: string;
+      ancetres: string;
+    };
+    consigneGlissement: string;
+    retournerLaCarte: string;
+    fins: {
+      accompli: string;
+      brise: string;
+      deborde: string;
+    };
+  };
   polices: {
     titre: string;
     intro: string;
