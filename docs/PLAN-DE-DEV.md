@@ -6,6 +6,33 @@ Le cahier des charges dit *quoi* construire et *quand* (section 12). Ce plan dit
 quel ordre exécutable*, et surtout *à quoi on reconnaît qu'un lot est fini*. En cas de
 contradiction, le cahier l'emporte.
 
+## Avancement au 6 octobre 2026
+
+Six lots sont faits, chacun sur sa branche, aucune fusionnée. La pile se merge dans
+l'ordre où elle est écrite, chaque branche partant de la précédente.
+
+| Lot | Branche | État |
+| --- | --- | --- |
+| 0 — Première installation | `chore/premiere-installation` | Fait |
+| 1 — Le moteur | `feat/moteur-jouer` | Fait |
+| 2 — Validateur de contenu | `feat/validateur-de-contenu` | Fait |
+| 4 — Écran de jeu | `feat/ecran-de-jeu` | Fait |
+| 5 — Sauvegarde et tutoriel | `feat/sauvegarde-et-tutoriel` | Fait |
+| 11 — Simulateur | `feat/simulateur` | Outil fait ; le rapport attend du vrai contenu |
+
+Hors pile : `docs/plan-de-developpement` porte ce document, et
+`chore/avertissement-du-chargeur-de-config-vitest` fait taire l'avertissement de Vite à
+chaque test. Les deux partent de `main` et se fusionnent sans conflit.
+
+**Tout le reste est arrêté, et pour deux raisons seulement.** Les lots 3, 7, 8, 12, 13 et
+15 attendent la chronologie de l'ouvrage de référence : sans elle, aucune entrée de bible
+ne peut s'écrire, et sans bible aucune carte. Le lot 6 attend l'arbitrage des quatre
+écarts de la maquette. Les lots 9, 14, 16, 17 et 18 dépendent de l'un ou de l'autre.
+
+Ce qui tourne aujourd'hui : un règne de démonstration se joue de bout en bout à 390 px,
+la partie survit au rechargement, et le validateur comme les cibles d'équilibre sont
+tenus par la CI — sur un contenu encore vide, donc sans rien prouver du jeu réel.
+
 ## Comment ce plan s'exécute
 
 Un lot = une branche = une pull request = un merge, puis la branche est supprimée.
