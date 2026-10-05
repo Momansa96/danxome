@@ -11,6 +11,7 @@ export default defineConfig({
       'scripts/**/*.test.ts',
       'content/**/*.test.ts',
       'components/**/*.test.tsx',
+      'storage/**/*.test.ts',
       'tests/**/*.test.ts',
     ],
   },

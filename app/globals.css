@@ -329,3 +329,38 @@ a {
     transition: none;
   }
 }
+
+/* Tutoriel : trois indices aux trois premières saisons, puis le jeu se tait. */
+.jeu-tutoriel {
+  margin: 0;
+  font-size: var(--taille-1);
+  text-align: center;
+  opacity: 0.85;
+}
+
+/* Réglages (E-13), réduits pour l'instant à l'effacement de la partie. */
+.reglages {
+  padding: var(--marge);
+}
+
+.reglages h1 {
+  font-size: var(--taille-5);
+}
+
+.reglages-effacer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  max-width: 28rem;
+}
+
+.reglages-avertissement {
+  margin: 0;
+  font-size: var(--taille-2);
+}
+
+.reglages-fait {
+  margin: 0;
+  font-weight: 700;
+}

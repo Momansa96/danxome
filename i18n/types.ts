@@ -28,6 +28,14 @@ export interface Dictionnaire {
       brise: string;
       deborde: string;
     };
+    /** Les trois indices des trois premières saisons (cahier des charges, section 6). */
+    tutoriel: [string, string, string];
+  };
+  reglages: {
+    titre: string;
+    effacer: string;
+    efface: string;
+    avertissement: string;
   };
   polices: {
     titre: string;

@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
-import type { FinDeRegne } from '@/engine/fins';
+import { useEffect, useState } from 'react';
+import { finDeRegne, type FinDeRegne } from '@/engine/fins';
 import { type Depart, jouer, etatInitial } from '@/engine/jouer';
 import { tirerCarte, type Regne } from '@/engine/paquet';
 import type { Cote, EtatRegne, Niveau } from '@/engine/types';
 import { dictionnaire, remplir } from '@/i18n';
 import type { Langue } from '@/i18n/config';
+import { ecrire, lire, magasinDuNavigateur } from '@/storage/partie';
 import { Carte } from './Carte';
 import { Jarre } from './Jarre';
 
@@ -17,6 +18,8 @@ interface Proprietes {
   langue: Langue;
   graine?: number;
   depart?: Depart;
+  /** Magasin de sauvegarde. Absent, c'est celui du navigateur ; null, aucune sauvegarde. */
+  magasin?: Storage | null;
 }
 
 /**
@@ -26,13 +29,40 @@ interface Proprietes {
  * l'affichage et de la saisie — c'est ce qui permet de tester les règles sans interface
  * et l'interface sans règles.
  */
-export function EcranDeJeu({ regne, nom, langue, graine, depart }: Proprietes) {
+export function EcranDeJeu({ regne, nom, langue, graine, depart, magasin }: Proprietes) {
   const t = dictionnaire(langue).jeu;
   const [etat, setEtat] = useState<EtatRegne>(() =>
     etatInitial(regne, { ...depart, ...(graine === undefined ? {} : { graine }) }),
   );
   const [fin, setFin] = useState<FinDeRegne | null>(null);
   const [apercu, setApercu] = useState<Cote | null>(null);
+
+  const ou = (): Storage | null =>
+    magasin === undefined ? magasinDuNavigateur() : magasin;
+
+  // La reprise se fait après le montage, jamais au premier rendu : l'export statique
+  // produit un HTML sans stockage, et le lire avant l'hydratation donnerait deux rendus
+  // différents pour la même page.
+  //
+  // set-state-in-effect est désactivée ici en connaissance de cause. La règle vise les
+  // rendus en cascade ; celui-ci a lieu une fois, au montage, et il est le prix à payer
+  // pour afficher la première carte dans le HTML statique. L'alternative — n'afficher le
+  // jeu qu'une fois monté — remplacerait la carte par un écran d'attente à chaque
+  // ouverture, ce qui coûte plus cher au joueur que ce rendu supplémentaire.
+  //
+  useEffect(() => {
+    const rangee = lire(ou());
+    // Une partie d'un autre règne n'est pas celle-ci : la reprendre mélangerait les deux.
+    if (rangee === null || rangee.regne !== regne.id) return;
+    /* eslint-disable react-hooks/set-state-in-effect -- voir le commentaire ci-dessus */
+    setEtat(rangee);
+    setFin(finDeRegne(rangee.niveaux, rangee.saison, regne.saisons));
+    /* eslint-enable react-hooks/set-state-in-effect */
+    // Tableau vide volontaire : la reprise est un évènement unique, au montage. Relire le
+    // magasin parce que le règne a changé écraserait la partie en cours par celle qui
+    // était rangée — exactement ce que la reprise doit éviter.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const carte = fin === null ? tirerCarte(regne, etat).carte : null;
 
@@ -41,7 +71,11 @@ export function EcranDeJeu({ regne, nom, langue, graine, depart }: Proprietes) {
     setApercu(null);
     setEtat(tour.etat);
     setFin(tour.fin);
+    ecrire(ou(), tour.etat);
   };
+
+  /** Les trois premières saisons portent un indice, puis le jeu se tait (section 6). */
+  const indice = fin === null ? t.tutoriel[etat.saison] : undefined;
 
   const bougeront: Niveau[] =
     carte === null || apercu === null
@@ -69,6 +103,12 @@ export function EcranDeJeu({ regne, nom, langue, graine, depart }: Proprietes) {
         </p>
       ) : (
         <Carte carte={carte} langue={langue} onChoix={choisir} onApercu={setApercu} />
+      )}
+
+      {indice === undefined ? null : (
+        <p className="jeu-tutoriel" data-testid="tutoriel">
+          {indice}
+        </p>
       )}
     </main>
   );

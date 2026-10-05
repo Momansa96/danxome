@@ -2,7 +2,9 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { choix, histoire } from '../engine/fixtures';
+import { etatInitial } from '../engine/jouer';
 import type { Regne } from '../engine/paquet';
+import { ecrire, lire } from '../storage/partie';
 import { EcranDeJeu } from './EcranDeJeu';
 
 afterEach(cleanup);
@@ -25,8 +27,14 @@ const regne: Regne = {
   ],
 };
 
+/**
+ * `magasin: null` par défaut : sans lui, chaque test écrirait dans le localStorage que
+ * jsdom partage entre eux, et la partie de l'un reprendrait dans le suivant.
+ */
 function poser(proprietes: Partial<Parameters<typeof EcranDeJeu>[0]> = {}) {
-  return render(<EcranDeJeu regne={regne} nom="Ghézo" langue="fr" graine={7} {...proprietes} />);
+  return render(
+    <EcranDeJeu regne={regne} nom="Ghézo" langue="fr" graine={7} magasin={null} {...proprietes} />,
+  );
 }
 
 /** Un glissement : on appuie, on déplace de `pixels`, on relâche. */
@@ -141,5 +149,85 @@ describe('EcranDeJeu', () => {
     poser({ langue: 'en' });
     expect(screen.getByText('season 1 of 3')).toBeTruthy();
     expect(screen.getByLabelText('Army: 50 out of 100')).toBeTruthy();
+  });
+});
+
+/** Un magasin en mémoire : le test ne dépend pas du localStorage de jsdom. */
+function magasin(): Storage {
+  const donnees = new Map<string, string>();
+  return {
+    get length() {
+      return donnees.size;
+    },
+    clear: () => donnees.clear(),
+    getItem: (cle) => donnees.get(cle) ?? null,
+    key: (index) => [...donnees.keys()][index] ?? null,
+    removeItem: (cle) => donnees.delete(cle),
+    setItem: (cle, valeur) => void donnees.set(cle, valeur),
+  };
+}
+
+describe('la sauvegarde', () => {
+  it('range la partie après chaque choix', () => {
+    const ou = magasin();
+    poser({ magasin: ou });
+    fireEvent.click(screen.getByRole('button', { name: 'Payer le tribut' }));
+    expect(lire(ou)?.saison).toBe(1);
+  });
+
+  it('reprend la partie rangée pour ce règne', () => {
+    const ou = magasin();
+    ecrire(ou, {
+      ...etatInitial(regne, { graine: 7 }),
+      saison: 1,
+      choix: ['g'],
+      cartesJouees: ['h-0'],
+    });
+    poser({ magasin: ou });
+    expect(screen.getByText('saison 2 sur 3')).toBeTruthy();
+  });
+
+  /** Reprendre la partie d'un autre règne mélangerait deux parties en une seule. */
+  it('ignore une partie rangée pour un autre règne', () => {
+    const ou = magasin();
+    ecrire(ou, { ...etatInitial(regne, { graine: 7 }), regne: 'agadja', saison: 2 });
+    poser({ magasin: ou });
+    expect(screen.getByText('saison 1 sur 3')).toBeTruthy();
+  });
+
+  it('démarre une partie neuve quand rien n est rangé', () => {
+    poser({ magasin: magasin() });
+    expect(screen.getByText('saison 1 sur 3')).toBeTruthy();
+  });
+
+  it('joue sans sauvegarde quand le magasin est refusé', () => {
+    poser({ magasin: null });
+    fireEvent.click(screen.getByRole('button', { name: 'Payer le tribut' }));
+    expect(screen.getByText('saison 2 sur 3')).toBeTruthy();
+  });
+});
+
+describe('le tutoriel', () => {
+  const long: Regne = {
+    ...regne,
+    saisons: 6,
+    cartes: [...regne.cartes, histoire('h-3', 3), histoire('h-4', 4), histoire('h-5', 5)],
+  };
+
+  it('donne un indice différent à chacune des trois premières saisons', () => {
+    poser({ regne: long, magasin: null });
+    expect(screen.getByText(/Fais glisser la carte/)).toBeTruthy();
+    fireEvent.click(screen.getAllByTestId('choix')[0] as HTMLElement);
+    expect(screen.getByText(/la jarre : cinq niveaux/)).toBeTruthy();
+    fireEvent.click(screen.getAllByTestId('choix')[0] as HTMLElement);
+    expect(screen.getByText(/Retourne la carte/)).toBeTruthy();
+  });
+
+  it('se tait passé la troisième saison', () => {
+    poser({ regne: long, magasin: null });
+    for (let saison = 0; saison < 3; saison += 1) {
+      fireEvent.click(screen.getAllByTestId('choix')[0] as HTMLElement);
+    }
+    expect(screen.queryByTestId('tutoriel')).toBeNull();
   });
 });

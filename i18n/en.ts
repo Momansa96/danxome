@@ -29,6 +29,18 @@ export const en: Dictionnaire = {
       brise: 'Reign broken',
       deborde: 'Reign overflowed',
     },
+    tutoriel: [
+      'Swipe the card towards the choice you are making.',
+      'Above, the jar: five levels to hold. One running dry ends your reign.',
+      'Turn the card over to see whether the scene is attested, traditional or invented.',
+    ],
+  },
+  reglages: {
+    titre: 'Settings',
+    effacer: 'Erase my game',
+    efface: 'Game erased.',
+    avertissement:
+      'Your game in progress will be lost. Nothing is sent anywhere: it all stays on this device.',
   },
   polices: {
     titre: 'Font test',

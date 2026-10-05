@@ -36,6 +36,7 @@ Le contrôle des types passe après le build, parce que c'est le build qui gén�
 | `components/` | Les composants d'interface |
 | `glyphs/` | Un composant SVG par glyphe |
 | `engine/` | Le moteur du jeu, pur, sans React |
+| `storage/` | La partie rangée sur l'appareil, sous une clé versionnée |
 | `i18n/` | Les textes d'interface |
 | `content/` | Les cartes et les lieux |
 | `bible/` | Les fiches historiques sourcées |

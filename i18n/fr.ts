@@ -28,6 +28,18 @@ export const fr: Dictionnaire = {
       brise: 'Règne brisé',
       deborde: 'Règne débordé',
     },
+    tutoriel: [
+      'Fais glisser la carte vers le choix que tu retiens.',
+      'En haut, la jarre : cinq niveaux à tenir. Un seul à sec finit ton règne.',
+      'Retourne la carte pour savoir si la scène est attestée, traditionnelle ou inventée.',
+    ],
+  },
+  reglages: {
+    titre: 'Réglages',
+    effacer: 'Effacer ma partie',
+    efface: 'Partie effacée.',
+    avertissement:
+      "Ta partie en cours sera perdue. Rien n'est envoyé nulle part : tout reste sur cet appareil.",
   },
   polices: {
     titre: 'Test des polices',
