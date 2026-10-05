@@ -12,5 +12,19 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "verifier": "npm run lint && npm run test && npm run build && npm run typecheck"
+  },
+  "dependencies": {
+    "next": "^16.3.8",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.3.8",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.3"
   }
 }
