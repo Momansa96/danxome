@@ -6,6 +6,9 @@ export type Niveau = (typeof NIVEAUX)[number];
 /** Statut historique d'une carte, montré au joueur sur le verso. */
 export type Statut = 'atteste' | 'tradition' | 'invente';
 
+/** Le côté vers lequel la carte a été glissée. Un bit par saison dans le code de rejeu. */
+export type Cote = 'g' | 'd';
+
 export interface Choix {
   libelle: string;
   /** Variation par niveau, par pas de 5, 10, 15 ou 20. « memoire » est le niveau invisible. */
@@ -42,5 +45,14 @@ export interface EtatRegne {
   niveaux: Record<Niveau, number>;
   memoire: number;
   marques: string[];
-  choix: ('g' | 'd')[];
+  /**
+   * Cartes déjà servies, pour qu'aucune ne ressorte du paquet.
+   *
+   * Dérivable de la graine et de la suite des choix, et c'est ainsi qu'elle est
+   * reconstruite au rejeu : le code de partage ne la transporte pas. Elle est tenue dans
+   * l'état parce que `jouer` doit rester un pas en temps constant — la simulation en
+   * demande dix mille parties par règne.
+   */
+  cartesJouees: string[];
+  choix: Cote[];
 }
