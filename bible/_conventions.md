@@ -20,6 +20,8 @@ Une seule orthographe par nom, dans tout le jeu et dans tout le dépôt. Les var
 | Agoli-Agbo | |
 | Ouidah | Whydah, Juda |
 | Oyo | |
+| Gédévi | Gedevi, Guédévi |
+| Dan | |
 
 ## Règles
 

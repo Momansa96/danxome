@@ -6,7 +6,7 @@ La bible est la seule source de vérité historique du jeu (décision D-07). Le 
 
 | Fichier | Règne | État |
 | --- | --- | --- |
-| `houegbadja.md` | Houégbadja | À écrire le jeudi 8 octobre |
+| `houegbadja.md` | Houégbadja | Écrite le 6 octobre, onze entrées, aucune relue |
 | `agadja.md` | Agadja | À écrire le mardi 13 octobre |
 | `ghezo.md` | Ghézo | À écrire le jeudi 15 octobre |
 | `behanzin.md` | Béhanzin | À écrire le lundi 19 octobre |

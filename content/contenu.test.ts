@@ -43,6 +43,24 @@ describe('la bible', () => {
     const entrees = lireBible();
     expect(identifiants(entrees).size).toBe(entrees.length);
   });
+
+  /**
+   * Sans ce contrôle, une fiche que le lecteur traverse sans rien y trouver passerait les
+   * deux tests ci-dessus : zéro entrée n'a ni doublon ni défaut de forme. Une fiche
+   * présente mais muette est pourtant exactement ce qui ferait croire le contenu sourcé.
+   */
+  it('chaque fiche présente porte au moins une entrée', () => {
+    for (const nom of fichesDeBible()) {
+      const entrees = lireFiche(readFileSync(`${RACINE}bible/${nom}`, 'utf8'), nom);
+      expect(entrees.length, `${nom} ne porte aucune entrée`).toBeGreaterThan(0);
+    }
+  });
+
+  it('chaque entrée nomme sa source', () => {
+    for (const entree of lireBible()) {
+      expect(entree.source, `${entree.id} sans source`).toBeTruthy();
+    }
+  });
 });
 
 describe('les cartes', () => {
