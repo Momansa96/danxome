@@ -5,6 +5,12 @@ export default defineConfig({
   resolve: { alias: { '@': fileURLToPath(new URL('./', import.meta.url)) } },
   test: {
     environment: 'node',
-    include: ['engine/**/*.test.ts', 'i18n/**/*.test.ts', 'tests/**/*.test.ts'],
+    include: [
+      'engine/**/*.test.ts',
+      'i18n/**/*.test.ts',
+      'scripts/**/*.test.ts',
+      'content/**/*.test.ts',
+      'tests/**/*.test.ts',
+    ],
   },
 });
