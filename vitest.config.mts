@@ -1,3 +1,6 @@
+// Extension .mts et non .ts : sans elle, Vite charge ce fichier comme du CommonJS
+// alors qu'il est écrit en ESM, et avertit à chaque `npm run test`. Le futur
+// chargeur natif de Vite se fie à l'extension, pas à une heuristique.
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
