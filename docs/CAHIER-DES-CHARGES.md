@@ -111,7 +111,7 @@ Aucun ouvrage unique n'arbitre. Les sources sont classées par rang, et c'est le
 | 2 | Le Hérissé, *L'ancien royaume du Dahomey*, 1911, sur Gallica | Les entrées `tradition` |
 | 3 | Piqué et Rainer, *Palace Sculptures of Abomey*, Getty | Les bas-reliefs et les emblèmes |
 
-Chaque fiche liste ses propres sources avec un sigle, signale les biais connus de chacune et marque les pages estimées. Le détail de la règle vit dans `bible/README.md` ; cette section en fixe le principe.
+Chaque fiche liste ses propres sources avec un sigle, signale les biais connus de chacune et marque les pages estimées. Une source de rang 3 fait foi à l'intérieur de ce qu'elle déclare traiter, et là seulement. Le détail de la règle vit dans `bible/README.md` ; cette section en fixe le principe.
 
 **Pourquoi ce changement.** La version précédente faisait trancher un livre unique, proposé en la personne de l'ouvrage du Getty. La fiche de Houégbadja, écrite le 6 octobre, a montré que ce livre ne pouvait pas tenir ce rôle : c'est un ouvrage de conservation, pas une monographie d'histoire, et le règne y tient en un paragraphe. L'arbitrage par un ouvrage unique aurait donc appauvri la fiche au lieu de l'assurer. Le livre reste utile pour ce qu'il traite réellement, les bas-reliefs et les emblèmes, d'où son rang 3.
 

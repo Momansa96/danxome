@@ -11,7 +11,7 @@ Houégbadja règne dans la seconde moitié du XVIIe siècle. Les sources lues ic
 | HOU | Didier Marcel Houenoude, *Les Palais royaux d'Agbomè et de Xogbonu. Histoire et analyse architecturale*, Edilivre, exemplaire diffusé par l'Université d'Abomey-Calavi | 1 | Dates, nom de règne, lecture critique des récits de fondation |
 | VID | Arthur Vido, « Le prince Fruku (Don Jeronimo)… », *Uirtus*, vol. 2, n° 1, avril 2022, p. 105-119 | 1 | Dates du règne ; l'article porte sur le XVIIIe siècle |
 | LH | Auguste Le Hérissé, *L'ancien royaume du Dahomey*, Larose, 1911, texte Gallica | 2 | Le récit du règne, épisode par épisode |
-| GET | Piqué et Rainer, *Palace Sculptures of Abomey*, Getty, chap. « Warrior Kings » | 3 | Seulement l'ordre des rois dans la liste |
+| GET | Piqué et Rainer, *Palace Sculptures of Abomey*, Getty, chap. « Warrior Kings », p. 27 | 3 | Les emblèmes, la devise, l'ordre des rois et la filiation donnée par la liste |
 
 ### Trois précautions de lecture
 
@@ -21,7 +21,7 @@ Houégbadja règne dans la seconde moitié du XVIIe siècle. Les sources lues ic
 
 ### Les statuts
 
-- `atteste` : un travail d'historien (rang 1) l'affirme comme un fait, ou Le Hérissé le constate lui-même sur place en 1911.
+- `atteste` : un travail d'historien (rang 1) l'affirme comme un fait, ou Le Hérissé le constate lui-même sur place en 1911. Une source de rang 3 vaut `atteste` **à l'intérieur de ce qu'elle déclare traiter**, et là seulement : pour GET, les emblèmes, les devises et les bas-reliefs. Hors de ce champ, sa version se note en `variante` sans déloger une source de rang supérieur.
 - `tradition` : rapporté comme récit, sans autre preuve.
 - `debattu` : les sources lues se contredisent. Le champ `variante` donne l'autre version.
 
@@ -42,7 +42,7 @@ Houégbadja règne dans la seconde moitié du XVIIe siècle. Les sources lues ic
   statut: atteste
   source: HOU p. 29 ; LH p. 13-14 env.
   variante: null
-  note: La graphie fon est celle de Houenoude. À faire vérifier par un locuteur.
+  note: La graphie fon est celle de Houenoude. À faire vérifier par un locuteur. GET p. 27 donne la même devise en anglais, « The fish who has escaped the net won't go back in it », et y lit la sagesse du roi qui refuse de tomber dans les pièges de ses ennemis.
   verifie_par: null
 
 - id: houegbadja/sens-du-nom
@@ -71,10 +71,10 @@ Houégbadja règne dans la seconde moitié du XVIIe siècle. Les sources lues ic
 
 - id: houegbadja/filiation
   enonce: Houégbadja est le fils de Dakodonou, qui le désigne comme successeur.
-  statut: tradition
+  statut: debattu
   source: LH p. 283
-  variante: null
-  note: Voir « Ce qui manque », point 2.
+  variante: La liste des rois du Getty le dit fils de Gangnihessou et neveu de Dako (GET p. 27), ce qui suppose l'ordre où Gangnihessou règne le premier.
+  note: Le Hérissé reste dans enonce, son rang étant supérieur à celui de GET. La filiation sort du champ que GET déclare traiter, les emblèmes et les bas-reliefs : sa version est notée, pas retenue. Cette entrée répondait au point 2 de « Ce qui manque », désormais levé.
   verifie_par: null
 
 - id: houegbadja/fondateur
@@ -90,7 +90,15 @@ Houégbadja règne dans la seconde moitié du XVIIe siècle. Les sources lues ic
   statut: atteste
   source: LH p. 14 env. et planche I
   variante: null
-  note: Constat de Le Hérissé en 1911. La nasse figure dans la devise, pas dans les armoiries qu'il décrit. À recouper avec GET pour les bas-reliefs.
+  note: Constat de Le Hérissé en 1911. La nasse figure dans la devise, pas dans les armoiries qu'il décrit. Recoupement fait avec GET, qui compte la nasse parmi les emblèmes : voir houegbadja/emblemes.
+  verifie_par: null
+
+- id: houegbadja/emblemes
+  enonce: Les emblèmes de Houégbadja sont un poisson, une nasse et une houe de guerre.
+  statut: atteste
+  source: GET p. 27
+  variante: null
+  note: Relevé dans le champ que GET déclare traiter. L'appliqué reproduit en regard montre le poisson et la nasse. Le Hérissé ne décrivait que le poisson et le manche de houe, et plaçait la nasse dans la seule devise : les deux sources s'accordent une fois la nasse rendue aux emblèmes.
   verifie_par: null
 ```
 
@@ -401,9 +409,9 @@ Si le joueur refuse une institution que la tradition attribue à Houégbadja, le
 ## Ce qui manque
 
 1. **Les pages exactes de Le Hérissé hors du chapitre d'histoire.** Toutes les mentions « env. » sont à confirmer sur Gallica.
-2. **L'autre filiation.** Certaines listes de rois placent Gangnihessou avant Dakodonou. Aucune des sources lues ne dit de qui Houégbadja serait le fils dans ces versions. Pas d'entrée tant qu'aucune source ne le donne.
+2. ~~**L'autre filiation.**~~ Levé le 6 octobre : GET p. 27 le dit fils de Gangnihessou et neveu de Dako. L'entrée `houegbadja/filiation` passe en `debattu` et porte les deux versions.
 3. **Le doute sur la légende de Dan.** D'autres récits attribuent le meurtre de Dan à Akaba, et l'historienne Edna Bay doute de l'histoire entière. Je ne l'ai lu que dans une encyclopédie en ligne, qui n'est pas une source admise. À sourcer avant d'en faire une variante.
 4. **Aucun témoin de l'époque.** Les sources lues ne citent aucun document du XVIIe siècle sur ce règne.
-5. **Les bas-reliefs.** Le livre du Getty n'a pas encore été lu pour l'emblème de Houégbadja.
+5. ~~**Les bas-reliefs.**~~ Levé le 6 octobre : voir `houegbadja/emblemes`. Restent à relever dans GET les bas-reliefs des autres règnes.
 6. **Le fon.** La sentence du nom de règne et les mots dokpègan, toxosu, Migan sont à faire vérifier par un locuteur avant d'entrer dans `_conventions.md`.
 7. **Les lieux.** La source Didô, le marché de Bohicon dont Aho aurait planté les arbres (LH p. 283) et le tombeau d'Agrigomè sont décrits en 1911. Leur état actuel est à vérifier avant toute fiche de lieu.

@@ -38,7 +38,7 @@ Wikipédia et les sites de voyage servent à trouver des sources, jamais de sour
 
 ## Les statuts
 
-- `atteste` : un travail de rang 1 l'affirme comme un fait, ou l'auteur d'une source le constate lui-même sur place.
+- `atteste` : un travail de rang 1 l'affirme comme un fait, ou l'auteur d'une source le constate lui-même sur place. Une source de rang 3 vaut `atteste` **à l'intérieur de ce qu'elle déclare traiter**, et là seulement : pour GET, les emblèmes, les devises et les bas-reliefs. Hors de ce champ, sa version se note en `variante` sans déloger une source de rang supérieur.
 - `tradition` : rapporté comme récit, sans autre preuve.
 - `debattu` : les sources lues se contredisent. Le champ `variante` donne l'autre version.
 

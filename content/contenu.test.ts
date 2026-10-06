@@ -61,6 +61,22 @@ describe('la bible', () => {
       expect(entree.source, `${entree.id} sans source`).toBeTruthy();
     }
   });
+
+  /**
+   * Le lecteur ne voit que ce qui est dans un bloc `yaml`. Une clôture de bloc en trop
+   * inverse ouvertures et fermetures pour tout le reste du fichier, et des entrées
+   * disparaissent en silence — c'est arrivé le 6 octobre : trente-trois sur quarante-deux,
+   * sans qu'aucun test bronche, « au moins une entrée » se contentant des neuf restantes.
+   * Compter les « - id: » du fichier brut est le seul contrôle qui voit la fiche telle que
+   * son auteur l'a écrite, et non telle que le lecteur veut bien la lire.
+   */
+  it('le lecteur trouve autant d entrées que la fiche en déclare', () => {
+    for (const nom of fichesDeBible()) {
+      const brut = readFileSync(`${RACINE}bible/${nom}`, 'utf8');
+      const declarees = brut.split('\n').filter((ligne) => ligne.startsWith('- id:')).length;
+      expect(lireFiche(brut, nom).length, `${nom} : entrées perdues en chemin`).toBe(declarees);
+    }
+  });
 });
 
 describe('les cartes', () => {
