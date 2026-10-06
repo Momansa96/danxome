@@ -121,6 +121,16 @@ export function identifiants(entrees: readonly Entree[]): Set<string> {
   return new Set(entrees.map((entree) => entree.id));
 }
 
+/**
+ * Le statut de chaque entrée, pour que le validateur confronte une carte à sa source.
+ *
+ * Séparé de `identifiants` : citer une entrée et en reprendre la force sont deux
+ * contrôles différents, et le second n'existait pas.
+ */
+export function statutsDeBible(entrees: readonly Entree[]): Map<string, StatutBible> {
+  return new Map(entrees.map((entree) => [entree.id, entree.statut]));
+}
+
 /** Un commentaire commence par une espace suivie d'un dièse ; un dièse collé est une valeur. */
 function sansCommentaire(ligne: string): string {
   const des = ligne.indexOf(' #');

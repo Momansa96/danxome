@@ -10,7 +10,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { TOUS_LES_REGNES } from '../engine/regnes';
-import { identifiants, lireFiche, type Entree } from '../scripts/bible';
+import { identifiants, lireFiche, statutsDeBible, type Entree } from '../scripts/bible';
 import { validerCartes, validerTraductions } from '../scripts/valider';
 
 const RACINE = fileURLToPath(new URL('..', import.meta.url));
@@ -80,7 +80,7 @@ describe('la bible', () => {
 });
 
 describe('les cartes', () => {
-  const bible = identifiants(lireBible());
+  const bible = statutsDeBible(lireBible());
 
   for (const regne of TOUS_LES_REGNES) {
     for (const langue of LANGUES) {

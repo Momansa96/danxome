@@ -6,7 +6,11 @@ import {
   validerTraductions,
 } from './valider';
 
-const bible = new Set(['houegbadja/palais-1645']);
+const bible = new Map([
+  ['houegbadja/palais-1645', 'atteste' as const],
+  ['houegbadja/recit-1650', 'tradition' as const],
+  ['houegbadja/dispute', 'debattu' as const],
+]);
 
 const contexte = { fichier: 'content/fr/houegbadja.json', regne: 'houegbadja', saisons: 36, bible };
 
@@ -172,5 +176,42 @@ describe('le glyphe', () => {
   /** Sinon l'écran afficherait un trou, et le défaut ne se verrait qu'à l'usage. */
   it('refuse un glyphe qui n existe pas', () => {
     expect(problemes([carte({ glyphe: 'Licorne' })])).toHaveLength(1);
+  });
+});
+
+/**
+ * Le contrôle que la règle 7 de la section 4 confie à une seconde passe humaine, pour la
+ * part qu'une machine peut tenir : une carte ne doit pas annoncer plus que sa source.
+ *
+ * Une carte marquée « attesté » qui cite une entrée « tradition » transforme un récit de
+ * famille royale en fait établi, et c'est le verso — donc le joueur — qui porte le
+ * mensonge. Rien ne le voyait : le validateur se contentait jusqu'ici de vérifier que
+ * l'identifiant existait.
+ */
+describe('le statut d une carte face à son entrée de bible', () => {
+  const avecVerso = (statut: string, source: string) =>
+    problemes([carte({ verso: { statut, texte: 'Un verso.', source } })]);
+
+  it('accepte « attesté » quand l entrée est attestée', () => {
+    expect(avecVerso('atteste', 'houegbadja/palais-1645')).toEqual([]);
+  });
+
+  it('refuse « attesté » quand l entrée n est que tradition', () => {
+    expect(avecVerso('atteste', 'houegbadja/recit-1650')).toEqual([
+      'carte « attesté » adossée à « houegbadja/recit-1650 », que la bible donne pour tradition',
+    ]);
+  });
+
+  it('refuse « attesté » quand les sources se contredisent', () => {
+    expect(avecVerso('atteste', 'houegbadja/dispute')).toEqual([
+      'carte « attesté » adossée à « houegbadja/dispute », que la bible donne pour debattu',
+    ]);
+  });
+
+  /** La prudence reste permise : une carte peut toujours en dire moins que sa source. */
+  it('accepte « tradition » quelle que soit l entrée', () => {
+    for (const source of ['houegbadja/palais-1645', 'houegbadja/recit-1650', 'houegbadja/dispute']) {
+      expect(avecVerso('tradition', source)).toEqual([]);
+    }
   });
 });

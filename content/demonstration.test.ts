@@ -16,7 +16,8 @@ describe('le règne de démonstration', () => {
         fichier: `content/demonstration.ts (${langue})`,
         regne: regne.id,
         saisons: regne.saisons,
-        bible: new Set(),
+        // Aucune entrée : ces scènes sont inventées, donc sans source à confronter.
+        bible: new Map(),
       });
       expect(problemes).toEqual([]);
     });

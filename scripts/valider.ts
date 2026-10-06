@@ -6,12 +6,14 @@
  * liste complète des problèmes, pour qu'une passe de rédaction les voie tous d'un coup
  * au lieu de les découvrir un par un.
  *
- * Il contrôle la forme et les règles mécaniques. Il ne peut pas contrôler qu'un verso
- * dit bien ce que son entrée de bible affirme : c'est la seconde passe humaine du
- * circuit de la section 9 du cahier.
+ * Il contrôle la forme, les règles mécaniques, et le seul point de fond qu'une machine
+ * puisse tenir : qu'une carte n'annonce pas plus que la source qu'elle cite. Que le verso
+ * dise bien ce que son entrée affirme reste la seconde passe humaine du circuit de la
+ * section 9 du cahier.
  */
 import { NIVEAUX } from '../engine/niveaux';
 import { NOMS_DE_GLYPHES } from '../glyphs';
+import type { StatutBible } from './bible';
 
 export const LIMITE_TEXTE = 160;
 export const LIMITE_LIBELLE = 28;
@@ -34,8 +36,8 @@ export interface Contexte {
   fichier: string;
   regne: string;
   saisons: number;
-  /** Identifiants réellement présents dans la bible. */
-  bible: Set<string>;
+  /** Les entrées de la bible et la force que chacune se reconnaît. */
+  bible: ReadonlyMap<string, StatutBible>;
 }
 
 const GLYPHES = new Set(NOMS_DE_GLYPHES);
@@ -184,8 +186,18 @@ function controlerVerso(
     signaler(`statut « ${statut} » : une source de bible est obligatoire`);
     return;
   }
-  if (!contexte.bible.has(source)) {
+  const force = contexte.bible.get(source);
+  if (force === undefined) {
     signaler(`la source « ${source} » ne correspond à aucune entrée de la bible`);
+    return;
+  }
+
+  // Une carte peut en dire moins que sa source, jamais plus. Annoncer « attesté » sur une
+  // entrée que la bible donne pour tradition ou pour débattue, c'est présenter au joueur
+  // un récit comme un fait — et le verso est précisément l'endroit où le jeu promet de
+  // faire la différence.
+  if (statut === 'atteste' && force !== 'atteste') {
+    signaler(`carte « attesté » adossée à « ${source} », que la bible donne pour ${force}`);
   }
 }
 
