@@ -6,32 +6,46 @@ Le cahier des charges dit *quoi* construire et *quand* (section 12). Ce plan dit
 quel ordre exécutable*, et surtout *à quoi on reconnaît qu'un lot est fini*. En cas de
 contradiction, le cahier l'emporte.
 
-## Avancement au 6 octobre 2026
+## Avancement au 6 octobre 2026, au soir
 
-Six lots sont faits, chacun sur sa branche, aucune fusionnée. La pile se merge dans
-l'ordre où elle est écrite, chaque branche partant de la précédente.
+Tout ce qui suit est dans `main` et poussé. Chaque lot est parti d'une branche dédiée,
+supprimée après son merge.
 
-| Lot | Branche | État |
-| --- | --- | --- |
-| 0 — Première installation | `chore/premiere-installation` | Fait |
-| 1 — Le moteur | `feat/moteur-jouer` | Fait |
-| 2 — Validateur de contenu | `feat/validateur-de-contenu` | Fait |
-| 4 — Écran de jeu | `feat/ecran-de-jeu` | Fait |
-| 5 — Sauvegarde et tutoriel | `feat/sauvegarde-et-tutoriel` | Fait |
-| 11 — Simulateur | `feat/simulateur` | Outil fait ; le rapport attend du vrai contenu |
+| Lot | État |
+| --- | --- |
+| 0 — Première installation | Fait |
+| 1 — Le moteur | Fait |
+| 2 — Validateur de contenu | Fait |
+| 3 — Bible de Houégbadja | Fait — 42 entrées sourcées, plus 36 pour Agadja |
+| 3 bis — Les quarante cartes de Houégbadja | Fait — ce lot manquait au plan, voir ci-dessous |
+| 4 — Écran de jeu | Fait |
+| 5 — Sauvegarde et tutoriel | Fait |
+| 6 — Charte et composants | Fait — contrastes mesurés, soixante glyphes dessinés |
+| 11 — Simulateur | Outil fait ; le rapport tient ses cibles sur le seul règne écrit |
 
-Hors pile : `docs/plan-de-developpement` porte ce document, et
-`chore/avertissement-du-chargeur-de-config-vitest` fait taire l'avertissement de Vite à
-chaque test. Les deux partent de `main` et se fusionnent sans conflit.
+**Le plan avait un trou.** Aucun lot ne couvrait la rédaction des cartes d'un règne : le
+lot 3 s'arrêtait à la fiche de bible, et le lot 7 commençait à Agadja. Houégbadja serait
+donc resté sans cartes, et le jeu tournait encore sur six scènes de démonstration
+inventées. Le lot 3 bis comble ce trou ; les lots 7, 8, 12 et 13 portent déjà, eux, les
+cartes de leur règne.
 
-**Tout le reste est arrêté, et pour deux raisons seulement.** Les lots 3, 7, 8, 12, 13 et
-15 attendent la chronologie de l'ouvrage de référence : sans elle, aucune entrée de bible
-ne peut s'écrire, et sans bible aucune carte. Le lot 6 attend l'arbitrage des quatre
-écarts de la maquette. Les lots 9, 14, 16, 17 et 18 dépendent de l'un ou de l'autre.
+**Deux règles du cahier étaient inapplicables, et les cartes l'ont révélé.** Le plafond de
+35 % par fin s'appliquait au règne accompli, ce qui rendait les trois cibles par profil
+arithmétiquement inatteignables : aucun paquet n'aurait jamais passé le contrôle
+d'équilibre. Puis la cible du profil prudent, 60 à 80 %, s'est révélée incompatible avec
+celle du joueur au hasard — quand l'une est tenue, l'autre est à 1 %. Les deux sont
+corrigées dans le cahier, versions 1.3 et 1.4, avec la mesure qui les motive. Leçon pour
+la suite : un jeu de règles peut être impeccable pris règle par règle et impossible pris
+ensemble, et seul un test qui éprouve le cas le plus favorable le voit.
 
-Ce qui tourne aujourd'hui : un règne de démonstration se joue de bout en bout à 390 px,
-la partie survit au rechargement, et le validateur comme les cibles d'équilibre sont
-tenus par la CI — sur un contenu encore vide, donc sans rien prouver du jeu réel.
+**Ce qui tourne aujourd'hui.** Houégbadja se joue de bout en bout à 390 px, sur un paquet
+sourcé entrée par entrée ; la partie survit au rechargement ; l'accueil mène au jeu ; le
+validateur, les contrastes, le registre des glyphes et les cibles d'équilibre sont tenus
+par la CI. L'anglais garde la démonstration en attendant le lot 14.
+
+**Ce qui reste bloqué, et par quoi.** Les lots 7, 8, 12 et 13 attendent les fiches de
+bible de leurs règnes, et celles-ci attendent une source béninoise de rang 1. Le lot 15
+attend l'état d'ouverture des sept sites. Les jalons attendent un vrai téléphone.
 
 ## Comment ce plan s'exécute
 
@@ -66,10 +80,11 @@ pas se dérouler sans toi, et mieux vaut le savoir maintenant :
 | Signaler ce qui dévie | Trancher, relire les cartes, arbitrer les idées le dimanche |
 
 **Le verrou principal n'est pas le code, c'est la bible.** Les 174 cartes ne peuvent pas
-s'écrire avant les fiches, et les fiches ne peuvent pas s'écrire avant la chronologie de
-l'ouvrage de référence. Tout le contenu dépend de cette seule tâche, prévue jeudi 8
-octobre. Le code, lui, peut avancer sans elle : c'est pourquoi les lots 0 à 2 et 4 à 5
-sont placés avant.
+s'écrire avant les fiches. Deux fiches existent — Houégbadja et Agadja — et elles ont
+suffi à écrire les quarante premières cartes. Les trois suivantes butent sur autre chose
+que le temps : il leur manque une source béninoise de rang 1, sans laquelle leurs entrées
+resteraient toutes en `tradition`, c'est-à-dire adossées au seul récit recueilli par un
+administrateur colonial en 1911.
 
 ---
 
@@ -133,6 +148,25 @@ Avant d'écrire une seule carte, de quoi refuser une carte fausse.
   `verifie_par` reste vide — c'est honnête, personne n'a encore relu.
 - **Ce que je ne peux pas faire seul** : la chronologie. C'est à toi, ou alors donne-moi le
   PDF et l'autorisation de le lire.
+
+## Lot 3 bis — Les quarante cartes de Houégbadja
+
+**Ce lot manquait au plan.** Le lot 3 s'arrête à la fiche de bible et le lot 7 commence à
+Agadja : personne n'écrivait les cartes du premier règne. Les règnes suivants portent les
+leurs dans leur propre lot ; celui-ci rattrape Houégbadja.
+
+- **Branche** : `feat/cartes-houegbadja` · **Préconditions** : lots 2, 3 et 6.
+- **Travail** : dix cartes d'histoire à saison fixe dans l'ordre du récit, trente cartes de
+  cour, dont les trois institutions de la mécanique de fondation et deux paires
+  conditionnées à leurs marques. Branchement du paquet sur l'écran de jeu.
+- **Test qui tombe d'abord** : une carte « attesté » adossée à une entrée que la bible
+  donne pour tradition est refusée. Sans ce contrôle, le verso présente au joueur un récit
+  comme un fait, et c'est précisément ce que le verso promet de distinguer.
+- **Critère de fin** : `npm run verifier` vert, donc validateur **et** cibles d'équilibre.
+  Les cibles se mesurent sur plusieurs graines : un réglage posé sur le bord d'une cible
+  repasse en échec dès qu'une autre graine décale le tirage de deux points.
+- **Ce que je ne peux pas faire seul** : ta relecture des quarante cartes, étape 5 du
+  circuit de la section 9 du cahier.
 
 ## Lot 4 — L'écran de jeu, brut, branché sur le moteur
 
@@ -199,8 +233,10 @@ Avant d'écrire une seule carte, de quoi refuser une carte fausse.
 
 - **Branche** : `feat/simulateur` · **Préconditions** : lots 7, 8 et 9.
 - **Travail** : `scripts/simuler.ts`, dix mille parties par règne, trois profils.
-- **Critère de fin** : le rapport tombe dans les cibles de la section 5 — aucune fin
-  au-delà de 35 %. Hors cibles, on règle les cartes, pas le rapport.
+- **Critère de fin** : le rapport tombe dans les cibles de la section 5 — aucune **façon
+  de perdre** au-delà de 35 %, le règne accompli n'étant pas plafonné. Hors cibles, on
+  règle les cartes, pas le rapport ; mais avant de régler quoi que ce soit, on vérifie que
+  les cibles sont atteignables ensemble, ce qu'elles n'étaient pas.
 
 > **Jalon 2 (dim. 18 oct.)** — Trois règnes s'enchaînent et un bas-relief part dans
 > WhatsApp depuis un téléphone. Tenu, le lot optionnel O1 entre en semaine 3 ; sinon il
@@ -274,19 +310,22 @@ Avant d'écrire une seule carte, de quoi refuser une carte fausse.
 | Quand | Ce qu'il me faut | Lot bloqué |
 | --- | --- | --- |
 | ~~Fait le 5 oct.~~ | ~~L'autorisation d'installer les dépendances~~ | ~~0~~ |
-| ~~Fait le 5 oct.~~ | ~~La maquette, sous une forme exploitable~~ — reçue, voir ci-dessous | ~~6~~ |
-| Tout de suite | Trancher les quatre écarts de la maquette | 6 |
-| Avant le 8 oct. | La chronologie de l'ouvrage de référence, ou le PDF | 3, puis tout le contenu |
-| Avant le 12 oct. | Les fichiers de police, ou l'accord pour les télécharger | 6 |
-| Avant le 18 oct. | Un vrai Android et un vrai iPhone pour les jalons | 1, 2 |
+| ~~Fait le 5 oct.~~ | ~~La maquette, sous une forme exploitable~~ | ~~6~~ |
+| ~~Fait le 6 oct.~~ | ~~Les quatre écarts de la maquette~~ — tranchés avec le lot 6 | ~~6~~ |
+| ~~Fait le 6 oct.~~ | ~~Les fichiers de police~~ — téléchargés, réduits et renommés, la licence l'imposait | ~~6~~ |
+| ~~Fait le 6 oct.~~ | ~~Dépôt distant et Vercel~~ — le jeu est en ligne | ~~aucun~~ |
+| ~~Fait le 6 oct.~~ | ~~La chronologie de Houégbadja~~ — Le Hérissé relevé sur Gallica, fiche écrite | ~~3~~ |
+| Tout de suite | **Une source béninoise de rang 1** — Soumonni pour la traite, Ahanhanzo-Glèlè pour le reste. Sans elle, les fiches suivantes restent entièrement en `tradition` | 7, 8, 12, 13 |
+| Tout de suite | Ta relecture des quarante cartes de Houégbadja, étape 5 du circuit de la section 9 | 3 bis |
+| Avant le 18 oct. | Un vrai Android et un vrai iPhone pour les jalons | Jalons 1 et 2 |
 | Avant le 23 oct. | L'état d'ouverture des sept sites | 15 |
-| Quand tu veux | Dépôt distant, Vercel, domaine | Aucun, mais plus c'est tard, plus la préversion manque aux testeurs |
+| Avant le domaine | Trancher le titre, décision D-01 | Le nom de domaine |
 
 Sur la maquette : le plus utile est un export qui porte les valeurs — couleurs, tailles,
 espacements, structure — plutôt que des images seules. Avec des images, je redéduis des
 valeurs approchées et l'habillage dérive de ta maquette sans que ça se voie.
 
-## La maquette : ce qu'elle apporte, et ses quatre écarts
+## La maquette : ce qu'elle apporte, et ce que ses écarts ont donné
 
 Source : canvas Claude Design `VZEM61wPMmrHg2qAsmpY7d`, version du 5 octobre 2026. Les
 treize écrans du cahier y sont dessinés dans les trois formats — mobile 390 × 844,
@@ -299,33 +338,47 @@ importantes sans qu'on ait eu à les rappeler : chaque glissement a son bouton �
 les boutons font 48 px de haut là où le cahier en demande 44, et le niveau du Trésor
 passe au rouge sous 25.
 
-Quatre écarts à trancher avant d'habiller quoi que ce soit. Aucun n'est une erreur de la
-maquette, mais chacun se décide une fois, pas carte par carte :
+Quatre écarts étaient à trancher avant d'habiller quoi que ce soit. Les trois premiers
+l'ont été avec le lot 6, le 6 octobre ; le quatrième attend le jalon 2. Aucun n'était une
+erreur de la maquette, mais chacun se décidait une fois, pas carte par carte :
 
 1. **Les polices viennent de Google Fonts.** La maquette les charge depuis
    `fonts.googleapis.com`. Le cahier impose l'inverse, section 8 : hébergées avec le site.
    Ce n'est pas un détail de performance — `docs/POLICES.md` décrit précisément le piège,
    un service qui découpe la police par plages de caractères peut faire arriver la lettre
    ɛ et son accent de deux fichiers différents, et l'accent se pose mal. Le chargement de
-   la maquette ne se recopie donc pas.
+   la maquette ne se recopie donc pas. **Tranché** : les deux familles sont hébergées avec
+   le site, réduites et renommées — la réduction en fait une version modifiée, et la
+   licence OFL interdit d'en garder le nom réservé.
 2. **Deux couleurs ne sont pas dans la charte** : `#7C3116` pour le fond de la niche et
    `#160802` pour le puits d'un niveau de la jarre. Elles sont justes à l'œil, mais elles
    doivent entrer dans la table de la section 8 avec leur rôle et leur contraste mesuré,
-   sinon la prochaine niche sera d'une autre teinte.
+   sinon la prochaine niche sera d'une autre teinte. **Tranché** : les deux sont entrées
+   dans la charte, et les contrastes ne sont plus recopiés mais mesurés depuis la feuille
+   de style. La mesure a d'ailleurs révélé que l'eau de la jarre n'atteignait pas le seuil
+   graphique des WCAG contre son puits ; une ligne de surface corrige le défaut.
 3. **L'échelle de tailles a dérivé.** Le cahier fixe 12,5, 14, 16, 19, 26 et 48 px. La
    maquette emploie en plus 11,5, 12, 13, 15 et 21, et n'utilise jamais 26. Il faut
    choisir : élargir l'échelle du cahier, ou ramener la maquette dessus. Le 11,5 px
-   mérite un regard à part, c'est petit sur un téléphone même pour un libellé.
+   mérite un regard à part, c'est petit sur un téléphone même pour un libellé. **Tranché** :
+   l'échelle du cahier est élargie à dix valeurs, le 11,5 px est refusé, et les jetons sont
+   nommés par leur valeur — un rang se renumérote dès qu'on insère une taille, et tous les
+   appels mentent alors d'un cran.
 4. **Le « dilemme du jour » est sur l'accueil.** C'est le lot optionnel O1, qui n'entre
    qu'en semaine 3 et seulement si le jalon 2 est tenu. Si O1 sort, ce bouton sort avec
    lui : prévoir l'accueil sans lui plutôt que de le retirer en vitesse le 31 octobre.
+   **Encore ouvert** : l'accueil provisoire est écrit sans lui, ce qui ne coûte rien si O1
+   entre et évite une reprise s'il sort.
 
-## Les quatre décisions encore ouvertes du cahier
+## Les décisions encore ouvertes du cahier
 
-Elles ne bloquent pas le code, mais la première conditionne le nom de domaine, donc le
-déploiement : le titre (D-01), l'ouvrage de référence, le nom de domaine, et le tutoiement
-(D-03), qui est déjà appliqué partout dans l'interface et serait à reprendre si tu le
-changeais.
+Il en reste trois. L'ouvrage de référence est tranché depuis le 6 octobre : pas d'ouvrage
+unique, des sources hiérarchisées par rang (cahier, D-07 et section 4).
+
+Restent le titre (D-01), qui conditionne le nom de domaine donc l'adresse définitive ; le
+nom de domaine lui-même ; et le tutoiement (D-03), déjà appliqué partout dans l'interface
+et dans les quarante cartes — le reprendre coûterait maintenant une relecture complète du
+contenu, pas seulement des libellés.
 
 ## Ce qui ne se coupe jamais
 
