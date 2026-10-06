@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import type { Carte as CarteDeJeu, Cote } from '@/engine/types';
 import { dictionnaire } from '@/i18n';
 import type { Langue } from '@/i18n/config';
+import { Bouton } from './Bouton';
 
 /** Au-delà de ce déplacement, le choix est joué au relâchement. */
 export const SEUIL_CHOIX = 60;
@@ -37,7 +38,7 @@ export function Carte({ carte, langue, onChoix, onApercu }: Proprietes) {
 
   return (
     <article
-      className="carte"
+      className="carte niche"
       data-testid="carte"
       style={ecart === 0 ? undefined : { transform: `translateX(${ecart}px)` }}
       onPointerDown={(evenement) => {
@@ -68,15 +69,14 @@ export function Carte({ carte, langue, onChoix, onApercu }: Proprietes) {
 
       <div className="carte-choix">
         {(['gauche', 'droite'] as const).map((cote) => (
-          <button
+          <Bouton
             key={cote}
-            type="button"
+            variante="contour"
             data-testid="choix"
-            className="bouton bouton--contour"
             onClick={() => onChoix(cote === 'gauche' ? 'g' : 'd')}
           >
             {carte[cote].libelle}
-          </button>
+          </Bouton>
         ))}
       </div>
       <p className="carte-consigne">{t.consigneGlissement}</p>

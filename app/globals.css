@@ -10,18 +10,31 @@
   --rouge: #c9281c; /* alerte, statut « inventé » */
   --jaune: #f2b418; /* action principale, statut « tradition » */
 
+  /* Relevées dans la maquette et adoptées le 6 octobre. Elles manquaient à la charte :
+     sans nom ni rôle, la prochaine niche aurait été d'une autre teinte. */
+  --niche: #7c3116; /* fond creux d'une niche, entre l'ombre et la latérite */
+  --puits: #160802; /* le trou d'un niveau de la jarre, où l'eau monte */
+
   /* Servies avec le site, jamais depuis un service tiers : app/polices/PROVENANCE.md
      dit d'où elles viennent et pourquoi leur nom diffère de celui de SIL. Les replis
      restent en place : display swap affiche le texte avant l'arrivée du fichier. */
   --police-interface: var(--danxome-sans), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --police-recit: var(--danxome-serif), Georgia, 'Times New Roman', serif;
 
-  --taille-1: 0.78125rem; /* 12,5 px */
-  --taille-2: 0.875rem; /* 14 px */
-  --taille-3: 1rem; /* 16 px */
-  --taille-4: 1.1875rem; /* 19 px, texte d'une carte */
-  --taille-5: 1.625rem; /* 26 px */
-  --taille-6: 3rem; /* 48 px */
+  /* Nommée par sa valeur, pas par un rang : un rang se renumérote dès qu'on insère une
+     taille, et tous les appels mentent alors d'un cran. Élargie le 6 octobre pour
+     accueillir la maquette — sauf le 11,5 px, refusé : trop petit sur un téléphone,
+     même pour un libellé. Le plus petit pas du jeu est 12 px. */
+  --taille-12: 0.75rem;
+  --taille-125: 0.78125rem;
+  --taille-13: 0.8125rem;
+  --taille-14: 0.875rem;
+  --taille-15: 0.9375rem;
+  --taille-16: 1rem;
+  --taille-19: 1.1875rem; /* texte d'une carte */
+  --taille-21: 1.3125rem;
+  --taille-26: 1.625rem;
+  --taille-48: 3rem;
 
   --marge: 1.25rem;
   --zone-tactile: 2.75rem; /* 44 px au moins */
@@ -41,7 +54,7 @@ html {
 body {
   margin: 0;
   font-family: var(--police-interface);
-  font-size: var(--taille-3);
+  font-size: var(--taille-16);
   line-height: 1.45;
   background: var(--laterite);
   color: var(--kaolin);
@@ -101,7 +114,7 @@ a {
   display: flex;
   justify-content: flex-end;
   gap: 0.75rem;
-  font-size: var(--taille-2);
+  font-size: var(--taille-14);
 }
 
 .langues a {
@@ -125,7 +138,7 @@ a {
 }
 
 .accueil h1 {
-  font-size: var(--taille-6);
+  font-size: var(--taille-48);
   line-height: 1.1;
   letter-spacing: -0.02em;
   margin-top: 1.75rem;
@@ -145,7 +158,7 @@ a {
 .chantier {
   margin-top: auto;
   padding-top: 2rem;
-  font-size: var(--taille-2);
+  font-size: var(--taille-14);
   opacity: 0.8;
 }
 
@@ -159,7 +172,7 @@ a {
 }
 
 .essai h2 {
-  font-size: var(--taille-2);
+  font-size: var(--taille-14);
 }
 
 .essai .mots {
@@ -169,7 +182,7 @@ a {
 }
 
 .essai .phrase {
-  font-size: var(--taille-4);
+  font-size: var(--taille-19);
   margin-top: 0.5rem;
 }
 
@@ -193,7 +206,7 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: var(--taille-1);
+  font-size: var(--taille-125);
 }
 
 .jeu-regne {
@@ -201,13 +214,13 @@ a {
 }
 
 .jeu-regne strong {
-  font-size: var(--taille-3);
+  font-size: var(--taille-16);
 }
 
 .jeu-fin {
   margin: auto 0;
   text-align: center;
-  font-size: var(--taille-5);
+  font-size: var(--taille-26);
 }
 
 /* La jarre : un bandeau d'argile à cinq trous où l'eau monte. */
@@ -220,7 +233,7 @@ a {
   background: var(--argile);
   color: var(--encre);
   box-shadow: 0 0.3125rem 0 var(--ombre);
-  font-size: var(--taille-1);
+  font-size: var(--taille-12);
   font-weight: 700;
 }
 
@@ -247,13 +260,23 @@ a {
   height: 2.875rem;
   overflow: hidden;
   border-radius: 50%;
-  background: var(--encre);
+  background: var(--puits);
 }
 
 .jarre-eau {
   position: absolute;
   inset: auto 0 0;
   background: var(--indigo);
+  /* L'eau et le puits sont tous deux sombres : leur écart tombe à 2,4, sous le seuil de 3
+     que les WCAG demandent à un élément graphique porteur d'information. Cette ligne de
+     surface, elle, se voit à 16,3 sur le puits et à 6,7 sur l'eau. Elle n'est pas un
+     ornement : sans elle, le niveau devient illisible pour une partie des joueurs. */
+  border-top: 2px solid var(--kaolin);
+}
+
+/* Trou vide : pas de surface à marquer. */
+.jarre-eau[style*='height: 0%'] {
+  border-top: 0;
 }
 
 .jarre-trou--alerte .jarre-eau {
@@ -269,8 +292,6 @@ a {
   gap: 0.875rem;
   padding: 1.5rem 0 0;
   border-radius: 0.375rem;
-  background: var(--ombre);
-  box-shadow: inset 0 0.5625rem 0 rgb(0 0 0 / 30%);
   touch-action: pan-y;
   transition: transform 120ms ease-out;
 }
@@ -284,13 +305,13 @@ a {
 .carte-conseiller {
   margin: 0 0 0.375rem;
   color: var(--ombre);
-  font-size: var(--taille-1);
+  font-size: var(--taille-125);
   font-weight: 700;
 }
 
 .carte-texte {
   margin: 0;
-  font-size: var(--taille-4);
+  font-size: var(--taille-19);
   line-height: 1.4;
 }
 
@@ -304,7 +325,7 @@ a {
 .carte-consigne {
   margin: 0;
   padding: 0 0.75rem 0.875rem;
-  font-size: var(--taille-1);
+  font-size: var(--taille-125);
   text-align: center;
 }
 
@@ -314,7 +335,7 @@ a {
   border: 0;
   border-radius: 0.5rem;
   font-family: var(--police-interface);
-  font-size: var(--taille-2);
+  font-size: var(--taille-14);
   font-weight: 700;
   line-height: 1.2;
   cursor: pointer;
@@ -335,7 +356,7 @@ a {
 /* Tutoriel : trois indices aux trois premières saisons, puis le jeu se tait. */
 .jeu-tutoriel {
   margin: 0;
-  font-size: var(--taille-1);
+  font-size: var(--taille-125);
   text-align: center;
   opacity: 0.85;
 }
@@ -346,7 +367,7 @@ a {
 }
 
 .reglages h1 {
-  font-size: var(--taille-5);
+  font-size: var(--taille-26);
 }
 
 .reglages-effacer {
@@ -359,7 +380,7 @@ a {
 
 .reglages-avertissement {
   margin: 0;
-  font-size: var(--taille-2);
+  font-size: var(--taille-14);
 }
 
 .reglages-fait {
@@ -372,8 +393,59 @@ a {
 .jeu-avertissement {
   margin: 0;
   padding-top: 0.25rem;
-  font-size: var(--taille-1);
+  font-size: var(--taille-125);
   font-style: italic;
   text-align: center;
   opacity: 0.8;
+}
+
+/* ------------------------------------------------------------------------- *
+ * Les composants de la section 8 : niche, bouton, statut.
+ * ------------------------------------------------------------------------- */
+
+/* Niche : un creux dans le mur. L'ombre est EN HAUT — une ombre basse ferait un relief
+   saillant, l'inverse de ce qu'une niche est. */
+.niche {
+  background: var(--niche);
+  border-radius: 0.375rem;
+  box-shadow: inset 0 0.5625rem 0 rgb(0 0 0 / 30%);
+}
+
+.bouton--principal {
+  background: var(--jaune);
+  color: var(--noir);
+  font-size: var(--taille-16);
+}
+
+.bouton--encre {
+  background: var(--encre);
+  color: var(--kaolin);
+}
+
+/* Statut : un carré de couleur ET toujours le mot. La couleur seule ne dit rien. */
+.statut {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--taille-125);
+  font-weight: 700;
+}
+
+.statut-carre {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 0.125rem;
+  background: currentcolor;
+}
+
+.statut--atteste .statut-carre {
+  background: var(--indigo);
+}
+
+.statut--tradition .statut-carre {
+  background: var(--jaune);
+}
+
+.statut--invente .statut-carre {
+  background: var(--rouge);
 }

@@ -31,6 +31,12 @@ export interface Dictionnaire {
     /** Les trois indices des trois premières saisons (cahier des charges, section 6). */
     tutoriel: [string, string, string];
     /** Montré tant qu'aucune carte du règne n'affirme quoi que ce soit d'historique. */
+    /** Les trois mots du verso. Toujours écrits : la couleur seule ne dit rien. */
+    statuts: {
+      atteste: string;
+      tradition: string;
+      invente: string;
+    };
     toutInvente: string;
   };
   reglages: {

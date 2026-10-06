@@ -1,6 +1,6 @@
 # Danxomè — La Jarre percée : cahier des charges
 
-Version 1.1 du 6 octobre 2026. Sortie publique visée : lundi 2 novembre 2026.
+Version 1.2 du 6 octobre 2026. Sortie publique visée : lundi 2 novembre 2026.
 
 ## 1. À quoi sert ce document
 
@@ -321,6 +321,8 @@ Le quotidien se joue sur le mur de terre du palais. La guerre, les cérémonies 
 | Indigo | `#1E4AA8` | Niveau de la jarre, statut « attesté » |
 | Rouge | `#C9281C` | Alerte, statut « inventé », niveau presque vide |
 | Jaune | `#F2B418` | Action principale, statut « tradition » |
+| Niche | `#7C3116` | Fond creux d'une niche, entre l'ombre et la latérite |
+| Puits | `#160802` | Le trou d'un niveau de la jarre, où l'eau monte |
 
 ### Contrastes mesurés
 
@@ -335,7 +337,12 @@ Le seuil visé est 4,5 pour le texte courant.
 | Kaolin sur latérite | 5,6 | Tout texte |
 | Encre sur argile | 5,1 | Libellés de la jarre |
 | Kaolin sur rouge | 4,6 | Tout texte, de justesse |
+| Kaolin sur niche | 7,6 | Tout texte |
 | Jaune sur latérite | 3,6 | Interdit pour le texte courant : formes et gros titres seulement |
+
+Ces rapports ne sont plus écrits à la main : `theme/contraste.test.ts` les mesure à partir des couleurs réellement déclarées dans la feuille de style, et tombe si l'une d'elles change sans que cette table suive.
+
+**La jarre relève d'un second seuil.** C'est l'information principale du jeu, donc un élément graphique porteur d'information au sens des WCAG, qui demandent 3. L'eau indigo dans son puits n'atteint que 2,4 : les deux sont sombres. La surface de l'eau porte donc une ligne de kaolin, lisible à 16,3 contre le puits vide et à 6,7 contre l'eau. Ce n'est pas un ornement — sans elle, le niveau devient illisible pour une partie des joueurs.
 
 ### Typographie
 
@@ -348,7 +355,9 @@ Deux familles, toutes deux libres (licence SIL OFL) et dessinées pour les ortho
 
 - Les polices sont hébergées avec le site, pas chargées depuis un service tiers.
 - Test d'acceptation, mardi 6 octobre : les mots « Danxomɛ̀ » et « Axɔ́sú » s'affichent avec leurs accents bien posés, sur Android et sur iPhone.
-- Tailles : 12,5, 14, 16, 19, 26 et 48 px. Le texte d'une carte fait 19 px.
+- Tailles : 12, 12,5, 13, 14, 15, 16, 19, 21, 26 et 48 px. Le texte d'une carte fait 19 px.
+- **Le 11,5 px de la maquette est refusé** : trop petit sur un téléphone, même pour un libellé. Le plus petit pas du jeu est 12 px, et les étiquettes de la jarre l'emploient.
+- Les jetons sont nommés par leur valeur, jamais par un rang : un rang se renumérote dès qu'on insère une taille, et tous les appels mentent alors d'un cran.
 
 ### Composants
 
@@ -656,4 +665,5 @@ Appareils de référence : un Android d'entrée de gamme avec Chrome, un iPhone 
 | Version | Date | Changement |
 | --- | --- | --- |
 | 1.0 | 5 octobre 2026 | Création |
+| 1.2 | 6 octobre 2026 | Charte élargie pour recevoir la maquette : deux couleurs nommées (niche, puits), échelle de tailles portée à dix valeurs, 11,5 px refusé. Les contrastes sont désormais mesurés par un test qui lit la feuille de style, et non recopiés. La mesure a révélé que l'eau de la jarre n'atteignait pas le seuil graphique des WCAG contre son puits : une ligne de surface corrige le défaut. Aucun périmètre ni jalon déplacé. |
 | 1.1 | 6 octobre 2026 | D-07 révisée : l'arbitrage par un ouvrage de référence unique laisse place à des sources hiérarchisées par rang. Motif en section 4. Règles 2 et 3 réécrites, exemple d'entrée corrigé (valeur sur une seule ligne, champ `note`). Déclenché par l'écriture de la fiche de Houégbadja, qui a montré que l'ouvrage proposé ne pouvait pas tenir le rôle d'arbitre. Aucun périmètre ni jalon déplacé. |

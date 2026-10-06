@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { dictionnaire } from '@/i18n';
 import type { Langue } from '@/i18n/config';
 import { effacer, magasinDuNavigateur } from '@/storage/partie';
+import { Bouton } from './Bouton';
 
 interface Proprietes {
   langue: Langue;
@@ -25,16 +26,15 @@ export function EffacerMaPartie({ langue, magasin }: Proprietes) {
   return (
     <div className="reglages-effacer">
       <p className="reglages-avertissement">{t.avertissement}</p>
-      <button
-        type="button"
-        className="bouton bouton--contour"
+      <Bouton
+        variante="contour"
         onClick={() => {
           effacer(magasin === undefined ? magasinDuNavigateur() : magasin);
           setEfface(true);
         }}
       >
         {t.effacer}
-      </button>
+      </Bouton>
       {efface ? (
         <p className="reglages-fait" role="status">
           {t.efface}

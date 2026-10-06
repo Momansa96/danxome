@@ -33,6 +33,11 @@ export const fr: Dictionnaire = {
       'En haut, la jarre : cinq niveaux à tenir. Un seul à sec finit ton règne.',
       'Retourne la carte pour savoir si la scène est attestée, traditionnelle ou inventée.',
     ],
+    statuts: {
+      atteste: 'Attesté',
+      tradition: 'Tradition',
+      invente: 'Inventé',
+    },
     toutInvente: "Ces scènes sont inventées pour la démonstration. Le jeu n'affirme encore rien d'historique.",
   },
   reglages: {
