@@ -1,0 +1,1111 @@
+[
+  {
+    "id": "houegbadja/nom-de-regne",
+    "glyphe": "Poisson",
+    "regne": "houegbadja",
+    "type": "histoire",
+    "saison": 0,
+    "conseiller": "Le Migan",
+    "texte": "Agbokanzô se moque : vous seriez des poissons sortis de la rivière. La cour attend ta réponse.",
+    "gauche": {
+      "libelle": "Prendre ce nom pour toi",
+      "effets": {
+        "ancetres": 5,
+        "cour": -5
+      }
+    },
+    "droite": {
+      "libelle": "Lui répondre par les armes",
+      "effets": {
+        "armee": 5,
+        "tresor": -10
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Le nom de règne vient de la sentence « le poisson échappé de la nasse n'y rentre plus ». Les sources divergent sur ce qui l'a provoquée.",
+      "source": "houegbadja/sens-du-nom"
+    }
+  },
+  {
+    "id": "houegbadja/peages",
+    "glyphe": "Chemin",
+    "regne": "houegbadja",
+    "type": "histoire",
+    "saison": 3,
+    "conseiller": "Le Migan",
+    "texte": "Autour d'Agrigomè, chaque petit roi lève son droit de passage. Tes porteurs paient trois fois avant d'atteindre le marché.",
+    "gauche": {
+      "libelle": "Payer et tenir les comptes",
+      "effets": {
+        "tresor": -5,
+        "greniers": 5
+      }
+    },
+    "droite": {
+      "libelle": "Ouvrir la route de force",
+      "effets": {
+        "armee": -5,
+        "tresor": -5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "La tradition place autour d'Agrigomè de nombreux petits rois indépendants, chacun exigeant un droit de passage sur son territoire.",
+      "source": "houegbadja/peages"
+    }
+  },
+  {
+    "id": "houegbadja/source-dido",
+    "glyphe": "Source",
+    "regne": "houegbadja",
+    "type": "histoire",
+    "saison": 6,
+    "conseiller": "Le gardien de la source",
+    "texte": "Di fait payer l'eau de sa source. Tes femmes rentrent les cruches vides, et le village d'à côté paie sans rien dire.",
+    "gauche": {
+      "libelle": "L'eau ne se paiera plus",
+      "effets": {
+        "greniers": 15,
+        "tresor": -5
+      },
+      "marque": "eau_libre"
+    },
+    "droite": {
+      "libelle": "Lever le péage à ton nom",
+      "effets": {
+        "tresor": 5,
+        "greniers": -5
+      },
+      "marque": "peages_gardes"
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Houégbadja tue Di, qui faisait payer l'eau, et déclare l'eau gratuite : « Ne me payez rien, mais ne refusez jamais l'eau à qui en demande. »",
+      "source": "houegbadja/source-dido"
+    }
+  },
+  {
+    "id": "houegbadja/agbome-hosou",
+    "glyphe": "CasseTete",
+    "regne": "houegbadja",
+    "type": "histoire",
+    "saison": 9,
+    "conseiller": "Le Gaou, chef de guerre",
+    "texte": "Agbomè-hosou t'a vendu ce terrain, puis il réclame un péage pour y entrer. Il attend ta réponse devant ses hommes.",
+    "gauche": {
+      "libelle": "Reprendre la parole donnée",
+      "effets": {
+        "greniers": 5,
+        "armee": -5
+      }
+    },
+    "droite": {
+      "libelle": "Le mettre à mort",
+      "effets": {
+        "armee": 5,
+        "tresor": -5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Sa première victime est Agbomè-hosou, mis à mort pour avoir voulu percevoir un péage sur un terrain qu'il lui avait vendu.",
+      "source": "houegbadja/agbome-hosou"
+    }
+  },
+  {
+    "id": "houegbadja/lansou",
+    "glyphe": "Nasse",
+    "regne": "houegbadja",
+    "type": "histoire",
+    "saison": 13,
+    "conseiller": "Le Posou",
+    "texte": "Lansou retient deux de tes femmes près de la source Amôdi. Son nom veut dire « animal » : la cour attend le jeu de mots autant que la décision.",
+    "gauche": {
+      "libelle": "Négocier leur retour",
+      "effets": {
+        "tresor": -5,
+        "cour": 5
+      }
+    },
+    "droite": {
+      "libelle": "L'attaquer à l'aube",
+      "effets": {
+        "armee": 5,
+        "greniers": -10
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Houégbadja joue sur le nom de Lansou, qui veut dire « animal », puis l'attaque à l'aube et le tue.",
+      "source": "houegbadja/lansou"
+    }
+  },
+  {
+    "id": "houegbadja/justice-du-roi",
+    "glyphe": "Recade",
+    "regne": "houegbadja",
+    "type": "histoire",
+    "saison": 16,
+    "conseiller": "Le Migan",
+    "texte": "Ton propre fils a vengé un mort de sa main, contre ton interdit. Les familles regardent ce que vaut ta parole.",
+    "gauche": {
+      "libelle": "Nul ne se venge sans toi",
+      "effets": {
+        "cour": -5,
+        "ancetres": 10
+      },
+      "marque": "justice_du_roi"
+    },
+    "droite": {
+      "libelle": "Laisser juger les familles",
+      "effets": {
+        "cour": 15,
+        "ancetres": -10
+      },
+      "marque": "justice_des_clans"
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Houégbadja interdit la vengeance personnelle et toute justice que la sienne. Un de ses fils enfreint l'interdit et le paie de sa vie.",
+      "source": "houegbadja/justice-du-roi"
+    }
+  },
+  {
+    "id": "houegbadja/dala",
+    "glyphe": "Embuscade",
+    "regne": "houegbadja",
+    "type": "histoire",
+    "saison": 20,
+    "conseiller": "Akaba, ton fils",
+    "texte": "Les rois guédévi ont appelé Dala, roi adja du Mono. Son armée marche. Tu peux m'envoyer négocier, ou l'attendre en ligne.",
+    "gauche": {
+      "libelle": "T'envoyer gagner du temps",
+      "effets": {
+        "armee": -10,
+        "cour": 5,
+        "ancetres": -5
+      }
+    },
+    "droite": {
+      "libelle": "L'attendre en bataille",
+      "effets": {
+        "armee": -10,
+        "ancetres": 5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Houégbadja envoie son fils Akaba négocier pour gagner du temps. Dala tombe malade, son armée se retire et tombe dans une embuscade.",
+      "source": "houegbadja/dala"
+    }
+  },
+  {
+    "id": "houegbadja/inalienable",
+    "glyphe": "Chaine",
+    "regne": "houegbadja",
+    "type": "histoire",
+    "saison": 24,
+    "conseiller": "Le Migan",
+    "texte": "Un marchand propose un prix pour des hommes nés sur ce sol. Ton trésor est bas, et la cour compte les cauris avec toi.",
+    "gauche": {
+      "libelle": "Né ici, jamais vendu",
+      "effets": {
+        "tresor": -5,
+        "ancetres": 10
+      },
+      "marque": "inalienable"
+    },
+    "droite": {
+      "libelle": "Laisser faire le marché",
+      "effets": {
+        "tresor": 10,
+        "ancetres": -5,
+        "cour": -15
+      }
+    },
+    "verso": {
+      "statut": "atteste",
+      "texte": "Toute personne née sur le sol du Danxomè est inaliénable : elle ne peut être vendue, et le roi lui-même ne peut passer outre.",
+      "source": "houegbadja/inalienable"
+    }
+  },
+  {
+    "id": "houegbadja/dan",
+    "glyphe": "Tombe",
+    "regne": "houegbadja",
+    "type": "histoire",
+    "saison": 28,
+    "conseiller": "Le Migan",
+    "texte": "Dan t'a donné une parcelle trop petite pour Akaba. Il demande si tu comptes t'établir jusque sur son ventre.",
+    "gauche": {
+      "libelle": "Accepter la parcelle",
+      "effets": {
+        "cour": 15,
+        "greniers": -15
+      }
+    },
+    "droite": {
+      "libelle": "Bâtir sur son ventre",
+      "effets": {
+        "armee": 10,
+        "tresor": -15
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Houégbadja tue Dan et bâtit sur sa tombe une case qu'il appelle Danhomè, « ventre de Dan ». Le nom du royaume vient de là.",
+      "source": "houegbadja/dan"
+    }
+  },
+  {
+    "id": "houegbadja/jumeaux",
+    "glyphe": "Jumeaux",
+    "regne": "houegbadja",
+    "type": "histoire",
+    "saison": 33,
+    "conseiller": "Le Migan",
+    "texte": "Tes jumeaux sont nés le même jour : Akaba et Hangbè. Un seul trône, deux héritiers, et la cour qui compte déjà les partis.",
+    "gauche": {
+      "libelle": "Les désigner tous les deux",
+      "effets": {
+        "ancetres": 15,
+        "tresor": -10
+      }
+    },
+    "droite": {
+      "libelle": "Ne nommer que ton fils",
+      "effets": {
+        "cour": 15,
+        "ancetres": -5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Houégbadja désigne comme héritiers ses jumeaux, Akaba et Hangbè. Il fait bâtir pour elle le palais d'Alada-vikpè, à Zasa.",
+      "source": "houegbadja/jumeaux"
+    }
+  },
+  {
+    "id": "houegbadja/dokpegan",
+    "glyphe": "Tombe",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Un dokpègan",
+    "texte": "On vole encore les crânes des morts pour en faire des amulettes. Les familles n'osent plus enterrer de jour.",
+    "gauche": {
+      "libelle": "Un agent par village",
+      "effets": {
+        "ancetres": 10,
+        "tresor": -5
+      }
+    },
+    "droite": {
+      "libelle": "Laisser les familles faire",
+      "effets": {
+        "cour": 5,
+        "tresor": -5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Houégbadja interdit de décapiter les morts et crée dans chaque village des agents funéraires, les dokpègan.",
+      "source": "houegbadja/tetes"
+    }
+  },
+  {
+    "id": "houegbadja/achat-du-pays",
+    "glyphe": "Cauris",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Les chefs alliés",
+    "texte": "Les anciennes familles du plateau attendent les deux cents cauris qui disent qu'un roi achète le pays avant de le tenir.",
+    "gauche": {
+      "libelle": "Payer le prix du sol",
+      "effets": {
+        "tresor": -10,
+        "ancetres": 10
+      }
+    },
+    "droite": {
+      "libelle": "Tu l'as pris, il est tien",
+      "effets": {
+        "ancetres": -10,
+        "armee": 5
+      }
+    },
+    "verso": {
+      "statut": "atteste",
+      "texte": "Chaque nouveau roi « achète le pays » : il offre environ deux cents cauris aux représentants des anciennes familles du plateau.",
+      "source": "houegbadja/achat-du-pays"
+    }
+  },
+  {
+    "id": "houegbadja/roi-heritier",
+    "glyphe": "Calebasse",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le Migan",
+    "texte": "Un lépreux est mort sans fils. Son chasse-mouches est à prendre, et tout le village regarde ce que tu en feras.",
+    "gauche": {
+      "libelle": "Le roi hérite de tous",
+      "effets": {
+        "tresor": 10,
+        "ancetres": -5
+      }
+    },
+    "droite": {
+      "libelle": "Laisser au voisinage",
+      "effets": {
+        "greniers": 5,
+        "tresor": -5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Houégbadja déclare que le roi héritera désormais de ses sujets, « même du chasse-mouches du lépreux ».",
+      "source": "houegbadja/roi-heritier"
+    }
+  },
+  {
+    "id": "houegbadja/festins",
+    "glyphe": "Igname",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Les chefs alliés",
+    "texte": "Aouisou ne nourrit personne à ses réunions. Les rois voisins viennent chez toi pour manger, et repartent en te devant quelque chose.",
+    "gauche": {
+      "libelle": "Les nourrir tous",
+      "effets": {
+        "greniers": -10,
+        "cour": 5
+      }
+    },
+    "droite": {
+      "libelle": "Fermer ta cour",
+      "effets": {
+        "greniers": -10,
+        "cour": -5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Houégbadja nourrit les rois voisins à ses réunions, là où son rival Aouisou n'offrait rien.",
+      "source": "houegbadja/festins"
+    }
+  },
+  {
+    "id": "houegbadja/redevance",
+    "glyphe": "Mais",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Les chefs alliés",
+    "texte": "Les chefs alliés apportaient des produits de leurs champs pour te remercier. Cette année, deux ne viennent pas.",
+    "gauche": {
+      "libelle": "Attendre qu'ils reviennent",
+      "effets": {
+        "greniers": -5,
+        "cour": 10
+      }
+    },
+    "droite": {
+      "libelle": "L'exiger désormais",
+      "effets": {
+        "greniers": 5,
+        "cour": -10
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Les chefs alliés offrent d'abord des produits de leurs champs pour remercier Houégbadja de ses festins. Il finit par les exiger.",
+      "source": "houegbadja/redevance"
+    }
+  },
+  {
+    "id": "houegbadja/argent-du-sommeil",
+    "glyphe": "Fusil",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le Gaou, chef de guerre",
+    "texte": "Les Blancs d'Allada vendent des fusils contre des cauris. Le Migan propose un impôt par tête, levé sur chaque dormeur du royaume.",
+    "gauche": {
+      "libelle": "Lever l'impôt par tête",
+      "effets": {
+        "tresor": 10,
+        "greniers": -5
+      }
+    },
+    "droite": {
+      "libelle": "S'en passer cette année",
+      "effets": {
+        "armee": -5,
+        "cour": 5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Houégbadja crée un impôt par personne pour acheter les premiers fusils.",
+      "source": "houegbadja/argent-du-sommeil"
+    }
+  },
+  {
+    "id": "houegbadja/premiers-fusils",
+    "glyphe": "Fronde",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le Gaou, chef de guerre",
+    "texte": "Tu as douze fusils et six cents casse-tête. Les Guédévi ont des arcs. Faut-il armer la garde ou tout le rang ?",
+    "gauche": {
+      "libelle": "Douze fusils à la garde",
+      "effets": {
+        "armee": 10,
+        "tresor": -5
+      }
+    },
+    "droite": {
+      "libelle": "Les vendre, garder l'or",
+      "effets": {
+        "tresor": 10,
+        "armee": -10
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Les premiers fusils arrivent sous Houégbadja, en petit nombre. Ses guerriers se battent surtout au casse-tête et à la fronde.",
+      "source": "houegbadja/premiers-fusils"
+    }
+  },
+  {
+    "id": "houegbadja/maxime",
+    "glyphe": "Drapeau",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le Gaou, chef de guerre",
+    "texte": "« Faire un Danxomè toujours plus grand. » Le Gaou répète ta phrase devant les jeunes, et il demande vers où marcher.",
+    "gauche": {
+      "libelle": "Vers le nord, les terres",
+      "effets": {
+        "armee": 5,
+        "greniers": -5
+      }
+    },
+    "droite": {
+      "libelle": "Nulle part cette saison",
+      "effets": {
+        "cour": -5,
+        "greniers": -5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "La maxime « faire un Danxomè toujours plus grand » est attribuée à Houégbadja.",
+      "source": "houegbadja/maxime"
+    }
+  },
+  {
+    "id": "houegbadja/propriete",
+    "glyphe": "Perles",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le Migan",
+    "texte": "Un homme sans terre a mis de côté de quoi acheter trois pagnes. Son chef dit que ce qu'il gagne revient à la famille.",
+    "gauche": {
+      "libelle": "Ce qu'il gagne est à lui",
+      "effets": {
+        "cour": -10,
+        "greniers": 5
+      }
+    },
+    "droite": {
+      "libelle": "La famille d'abord",
+      "effets": {
+        "cour": 5,
+        "greniers": -5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "On prête à Houégbadja la parole « Ce que le pauvre acquerra lui appartiendra ».",
+      "source": "houegbadja/propriete"
+    }
+  },
+  {
+    "id": "houegbadja/salut-du-migan",
+    "glyphe": "Parasol",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le Migan",
+    "texte": "Les princes entrent sans que nul ne se baisse. Le Migan veut savoir ce qu'il doit, lui qui fut d'abord le bourreau.",
+    "gauche": {
+      "libelle": "Fixer le salut dû",
+      "effets": {
+        "cour": 5,
+        "armee": -5
+      }
+    },
+    "droite": {
+      "libelle": "Chacun comme il l'entend",
+      "effets": {
+        "cour": -5,
+        "armee": -10
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Houégbadja fixe le salut que le Migan doit aux princes. La charge de Migan est ancienne : à l'origine, il est le bourreau.",
+      "source": "houegbadja/salut-du-migan"
+    }
+  },
+  {
+    "id": "houegbadja/baghidi",
+    "glyphe": "Colline",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le Posou",
+    "texte": "Baghidi, roi des Djinou, fut votre premier allié. Hier soir, une partie de jeu a mal tourné et il refuse de s'excuser.",
+    "gauche": {
+      "libelle": "Le chasser du pays",
+      "effets": {
+        "armee": 10,
+        "ancetres": -10
+      }
+    },
+    "droite": {
+      "libelle": "Laisser passer l'affront",
+      "effets": {
+        "cour": -5,
+        "ancetres": 5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Houégbadja force Baghidi, roi des Djinou et premier allié des Alladahonou, à quitter le pays après une querelle de jeu.",
+      "source": "houegbadja/baghidi"
+    }
+  },
+  {
+    "id": "houegbadja/roi-epargne",
+    "glyphe": "Pluie",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le gardien de la source",
+    "texte": "Le dernier roi voisin encore debout propose de te vendre son culte de la pluie, et de prendre congé de toi en paix.",
+    "gauche": {
+      "libelle": "Acheter son culte",
+      "effets": {
+        "tresor": -5,
+        "ancetres": 5
+      }
+    },
+    "droite": {
+      "libelle": "Le soumettre aussi",
+      "effets": {
+        "armee": 5,
+        "ancetres": -5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Un seul roi voisin est épargné : il vend à Houégbadja son culte de la pluie et se retire. Le roi en fait son ami.",
+      "source": "houegbadja/roi-epargne"
+    }
+  },
+  {
+    "id": "houegbadja/demlakpo",
+    "glyphe": "Riviere",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le Gaou, chef de guerre",
+    "texte": "Demlakpo soulève les voisins de Dan. Ses partisans reculent vers la rivière Hounto, et la saison des pluies arrive.",
+    "gauche": {
+      "libelle": "Poursuivre jusqu'à l'eau",
+      "effets": {
+        "armee": -5,
+        "cour": 5,
+        "ancetres": -5
+      }
+    },
+    "droite": {
+      "libelle": "Tenir la ligne du village",
+      "effets": {
+        "armee": -10,
+        "ancetres": 10
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Le meurtre de Dan soulève son voisin Demlakpo. Houégbadja le tue et poursuit ses partisans jusqu'à la rivière Hounto.",
+      "source": "houegbadja/demlakpo"
+    }
+  },
+  {
+    "id": "houegbadja/guedevi",
+    "glyphe": "Foret",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le Migan",
+    "texte": "Les Guédévi tenaient ce plateau avant vous. Leurs anciens demandent à qui appartiennent les sources, cette année encore.",
+    "gauche": {
+      "libelle": "Reconnaître leur droit",
+      "effets": {
+        "ancetres": 5,
+        "armee": -5
+      }
+    },
+    "droite": {
+      "libelle": "Les sources sont au roi",
+      "effets": {
+        "tresor": 5,
+        "armee": -10
+      }
+    },
+    "verso": {
+      "statut": "atteste",
+      "texte": "À leur arrivée sur le plateau d'Abomey, les nouveaux venus reconnaissent d'abord le droit des Guédévi sur la terre. L'enjeu devient l'eau.",
+      "source": "houegbadja/guedevi"
+    }
+  },
+  {
+    "id": "houegbadja/houawe",
+    "glyphe": "Palmier",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le Migan",
+    "texte": "Ceux restés à Houawé demandent si le roi se souvient d'où vient sa famille, et s'il reviendra un jour pour la fête.",
+    "gauche": {
+      "libelle": "Y retourner une saison",
+      "effets": {
+        "ancetres": 5,
+        "greniers": -10
+      }
+    },
+    "droite": {
+      "libelle": "Abomey est ta maison",
+      "effets": {
+        "cour": 10,
+        "ancetres": -5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Venus d'Allada, les Alladahonou s'installent d'abord à Houawé, près de l'actuelle Bohicon.",
+      "source": "houegbadja/houawe"
+    }
+  },
+  {
+    "id": "houegbadja/agrigome",
+    "glyphe": "Palais",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le Migan",
+    "texte": "Agrigomè est bâtie sur la tombe d'Agri, que ton père a tué. Le mur du nord s'affaisse et il faudra creuser pour le reprendre.",
+    "gauche": {
+      "libelle": "Reprendre le mur",
+      "effets": {
+        "tresor": -10,
+        "ancetres": 5
+      }
+    },
+    "droite": {
+      "libelle": "Bâtir ailleurs, plus loin",
+      "effets": {
+        "greniers": 5,
+        "tresor": -5,
+        "ancetres": -5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Dakodonou tue le chef Agri et bâtit sur sa tombe la résidence de son fils Aho. Elle s'appelle Agrigomè, « dans le carquois d'Agri ».",
+      "source": "houegbadja/agrigome"
+    }
+  },
+  {
+    "id": "houegbadja/tambour-daoula",
+    "glyphe": "Tambour",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le tambourinaire",
+    "texte": "Un tambourinaire adja vous a prévenus de la retraite de Dala par un signal convenu. Il attend devant la cour, sans rien demander.",
+    "gauche": {
+      "libelle": "Des femmes et une terre",
+      "effets": {
+        "tresor": -5,
+        "cour": 5
+      }
+    },
+    "droite": {
+      "libelle": "Un remerciement suffit",
+      "effets": {
+        "cour": -5,
+        "tresor": 5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Houégbadja donne au tambourinaire des femmes et une terre, et fait jouer ce rythme par ses propres tambourinaires. On l'appelle Daoula.",
+      "source": "houegbadja/tambour-daoula"
+    }
+  },
+  {
+    "id": "houegbadja/emblemes",
+    "glyphe": "HoueDeGuerre",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le Migan",
+    "texte": "Les sculpteurs demandent quels signes graver sur le mur : le poisson, la nasse, ou la houe de guerre.",
+    "gauche": {
+      "libelle": "Le poisson et la nasse",
+      "effets": {
+        "ancetres": 5,
+        "cour": -5
+      }
+    },
+    "droite": {
+      "libelle": "La houe de guerre",
+      "effets": {
+        "armee": 5,
+        "ancetres": -5
+      }
+    },
+    "verso": {
+      "statut": "atteste",
+      "texte": "Les emblèmes de Houégbadja sont un poisson, une nasse et une houe de guerre.",
+      "source": "houegbadja/emblemes"
+    }
+  },
+  {
+    "id": "houegbadja/fondateur",
+    "glyphe": "Fa",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le Migan",
+    "texte": "Le devin dit que l'on se souviendra de toi comme du fondateur, pas de ton père. Veux-tu qu'on le dise à voix haute ?",
+    "gauche": {
+      "libelle": "Qu'on dise ton père d'abord",
+      "effets": {
+        "ancetres": 10,
+        "cour": -10
+      }
+    },
+    "droite": {
+      "libelle": "Laisser dire le devin",
+      "effets": {
+        "cour": 5,
+        "ancetres": -5
+      }
+    },
+    "verso": {
+      "statut": "atteste",
+      "texte": "Houégbadja est tenu pour le véritable fondateur du royaume.",
+      "source": "houegbadja/fondateur"
+    }
+  },
+  {
+    "id": "houegbadja/dakodonou",
+    "glyphe": "Recade",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le Migan",
+    "texte": "Gangnihessou est parti et n'est pas revenu. Ton père a gardé la royauté pour lui seul, et on en parle encore aux marchés.",
+    "gauche": {
+      "libelle": "Rappeler sa descendance",
+      "effets": {
+        "ancetres": 5,
+        "tresor": -5
+      }
+    },
+    "droite": {
+      "libelle": "Ne rien rouvrir",
+      "effets": {
+        "cour": 5,
+        "ancetres": -5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Dakodonou garde la royauté pour lui seul pendant que son frère Gangnihessou est à Allada.",
+      "source": "houegbadja/dakodonou-gangnihessou"
+    }
+  },
+  {
+    "id": "houegbadja/huntonji",
+    "glyphe": "Temple",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Un dokpègan",
+    "texte": "Les lignées du quartier Huntonji demandent de quoi tenir le temple d'Aligodae, et promettent de garder ta mémoire.",
+    "gauche": {
+      "libelle": "Doter le temple",
+      "effets": {
+        "tresor": -5,
+        "ancetres": 5
+      }
+    },
+    "droite": {
+      "libelle": "Qu'ils se tiennent seuls",
+      "effets": {
+        "ancetres": -5,
+        "tresor": 5
+      }
+    },
+    "verso": {
+      "statut": "atteste",
+      "texte": "À Abomey, le quartier Huntonji regroupe des lignées fidèles à la mémoire de Houégbadja. Le toxosu de ce roi s'appelle Aligodae.",
+      "source": "houegbadja/huntonji"
+    }
+  },
+  {
+    "id": "houegbadja/tombeau",
+    "glyphe": "Autel",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le Migan",
+    "texte": "On te demande où tu veux reposer. Agrigomè est au centre du palais, et ce que tu choisis se bâtira de ton vivant.",
+    "gauche": {
+      "libelle": "Dans Agrigomè",
+      "effets": {
+        "ancetres": 10,
+        "tresor": -5
+      }
+    },
+    "droite": {
+      "libelle": "Remettre à plus tard",
+      "effets": {
+        "tresor": 10,
+        "ancetres": -5
+      }
+    },
+    "verso": {
+      "statut": "atteste",
+      "texte": "Agrigomè, partie du palais d'Abomey, renferme le tombeau de Houégbadja.",
+      "source": "houegbadja/tombeau"
+    }
+  },
+  {
+    "id": "houegbadja/eau-partagee",
+    "glyphe": "Source",
+    "regne": "houegbadja",
+    "type": "cour",
+    "requiert": [
+      "eau_libre"
+    ],
+    "conseiller": "Le gardien de la source",
+    "texte": "Le puits du nord est à sec. Depuis que l'eau ne se paie plus, trois villages y envoient leurs femmes le même matin.",
+    "gauche": {
+      "libelle": "Creuser un second puits",
+      "effets": {
+        "tresor": -5,
+        "greniers": 5
+      }
+    },
+    "droite": {
+      "libelle": "Un village par jour",
+      "effets": {
+        "greniers": 5,
+        "tresor": -5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "« Ne me payez rien, mais si quelqu'un vous demande de l'eau, ne lui en refusez jamais. » La règle tient, son coût aussi.",
+      "source": "houegbadja/source-dido"
+    }
+  },
+  {
+    "id": "houegbadja/eau-vendue",
+    "glyphe": "Cauris",
+    "regne": "houegbadja",
+    "type": "cour",
+    "requiert": [
+      "peages_gardes"
+    ],
+    "conseiller": "Le gardien de la source",
+    "texte": "Le péage de l'eau rentre bien. Un village du nord a cessé de payer et creuse son propre trou, plus loin.",
+    "gauche": {
+      "libelle": "Laisser creuser",
+      "effets": {
+        "greniers": 5,
+        "tresor": -5
+      }
+    },
+    "droite": {
+      "libelle": "Fermer leur trou",
+      "effets": {
+        "tresor": 10,
+        "ancetres": -5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "La tradition donne à Houégbadja le geste inverse : il tue le vendeur d'eau et déclare l'eau gratuite. Ce règne-ci a choisi autrement.",
+      "source": "houegbadja/source-dido"
+    }
+  },
+  {
+    "id": "houegbadja/plainte-au-roi",
+    "glyphe": "Recade",
+    "regne": "houegbadja",
+    "type": "cour",
+    "requiert": [
+      "justice_du_roi"
+    ],
+    "conseiller": "Le Migan",
+    "texte": "Deux familles campent devant la porte depuis trois jours : elles attendent que tu juges, puisque nul ne se venge plus.",
+    "gauche": {
+      "libelle": "Juger toi-même",
+      "effets": {
+        "cour": 5,
+        "tresor": -5
+      }
+    },
+    "droite": {
+      "libelle": "Renvoyer au Migan",
+      "effets": {
+        "cour": -10,
+        "tresor": 5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "Houégbadja interdit la vengeance personnelle et toute autre justice que la sienne.",
+      "source": "houegbadja/justice-du-roi"
+    }
+  },
+  {
+    "id": "houegbadja/vengeance-des-clans",
+    "glyphe": "Sabre",
+    "regne": "houegbadja",
+    "type": "cour",
+    "requiert": [
+      "justice_des_clans"
+    ],
+    "conseiller": "Le Migan",
+    "texte": "Une famille a repris son mort elle-même. L'autre prépare la réponse, et les deux comptent leurs hommes depuis l'aube.",
+    "gauche": {
+      "libelle": "Les séparer de force",
+      "effets": {
+        "armee": -10,
+        "cour": 5
+      }
+    },
+    "droite": {
+      "libelle": "Que cela se règle entre eux",
+      "effets": {
+        "cour": -10,
+        "armee": -5
+      }
+    },
+    "verso": {
+      "statut": "tradition",
+      "texte": "La tradition attribue à Houégbadja l'interdiction de la vengeance personnelle. Ce règne-ci ne l'a pas posée.",
+      "source": "houegbadja/justice-du-roi"
+    }
+  },
+  {
+    "id": "houegbadja/saison-seche",
+    "glyphe": "Soleil",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le Migan",
+    "texte": "La saison sèche dure. Les greniers du palais tiendront jusqu'aux pluies, ceux des villages non.",
+    "gauche": {
+      "libelle": "Ouvrir les greniers",
+      "effets": {
+        "greniers": -10,
+        "cour": 5
+      }
+    },
+    "droite": {
+      "libelle": "Garder jusqu'aux pluies",
+      "effets": {
+        "greniers": -10,
+        "cour": -10
+      }
+    },
+    "verso": {
+      "statut": "invente",
+      "texte": "Scène de cour inventée pour le jeu. Aucun fait daté ne lui correspond."
+    }
+  },
+  {
+    "id": "houegbadja/chant",
+    "glyphe": "Masque",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le Migan",
+    "texte": "Un chant circule au marché. Il ne te nomme pas, mais tout le monde sait de quel roi il parle, et il fait rire.",
+    "gauche": {
+      "libelle": "Le laisser courir",
+      "effets": {
+        "cour": 10,
+        "ancetres": -10
+      }
+    },
+    "droite": {
+      "libelle": "Faire taire le chanteur",
+      "effets": {
+        "cour": -10,
+        "armee": 5,
+        "ancetres": -5
+      }
+    },
+    "verso": {
+      "statut": "invente",
+      "texte": "Scène de cour inventée pour le jeu. Aucun fait daté ne lui correspond."
+    }
+  },
+  {
+    "id": "houegbadja/toit",
+    "glyphe": "Palais",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Le Migan",
+    "texte": "Le toit de la salle du conseil prend l'eau. Les couvreurs veulent de la paille neuve, le Migan veut des pagnes pour la cour.",
+    "gauche": {
+      "libelle": "La paille d'abord",
+      "effets": {
+        "tresor": -5,
+        "ancetres": 5
+      }
+    },
+    "droite": {
+      "libelle": "Les pagnes d'abord",
+      "effets": {
+        "cour": 5,
+        "tresor": -5
+      }
+    },
+    "verso": {
+      "statut": "invente",
+      "texte": "Scène de cour inventée pour le jeu. Aucun fait daté ne lui correspond."
+    }
+  },
+  {
+    "id": "houegbadja/marche",
+    "glyphe": "Etoffe",
+    "regne": "houegbadja",
+    "type": "cour",
+    "conseiller": "Les chefs alliés",
+    "texte": "Deux marchandes se disputent la même place au marché depuis l'aube. Leurs familles s'y sont mises, et le marché ne vend plus.",
+    "gauche": {
+      "libelle": "Trancher pour l'ancienne",
+      "effets": {
+        "cour": 10,
+        "tresor": -5
+      }
+    },
+    "droite": {
+      "libelle": "Fermer le marché un jour",
+      "effets": {
+        "tresor": -10,
+        "cour": -5,
+        "greniers": 10
+      }
+    },
+    "verso": {
+      "statut": "invente",
+      "texte": "Scène de cour inventée pour le jeu. Aucun fait daté ne lui correspond."
+    }
+  }
+]

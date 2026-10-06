@@ -1,6 +1,6 @@
 # Danxomè — La Jarre percée : cahier des charges
 
-Version 1.3 du 6 octobre 2026. Sortie publique visée : lundi 2 novembre 2026.
+Version 1.4 du 6 octobre 2026. Sortie publique visée : lundi 2 novembre 2026.
 
 ## 1. À quoi sert ce document
 
@@ -229,8 +229,10 @@ Dix mille parties simulées par règne, avec trois profils de joueur automatique
 | Profil | Part de règnes accomplis visée |
 | --- | --- |
 | Aléatoire | 20 à 40 % |
-| Prudent | 60 à 80 % |
+| Prudent | 85 à 98 % |
 | Guerrier | 30 à 50 % |
+
+Le prudent vise haut, et c'est voulu : il regarde les cinq niveaux à chaque carte et écarte du bord celui qui en est le plus près. Un joueur qui surveille la jarre et réagit doit presque toujours finir son règne ; c'est le joueur distrait, le profil aléatoire, qui perd son trône. La première rédaction visait 60 à 80 %, et les quarante cartes de Houégbadja ont montré que les trois cibles ne tenaient pas ensemble : voir le journal, version 1.4.
 
 Aucune **façon de perdre** ne doit dépasser 35 % des parties, tous profils confondus : ni le règne brisé, ni le règne débordé. Le règne accompli n'est pas plafonné.
 
@@ -667,6 +669,7 @@ Appareils de référence : un Android d'entrée de gamme avec Chrome, un iPhone 
 | Version | Date | Changement |
 | --- | --- | --- |
 | 1.0 | 5 octobre 2026 | Création |
+| 1.4 | 6 octobre 2026 | La cible du profil prudent passe de 60-80 % à 85-98 %. Les trois cibles ne tenaient pas ensemble : en balayant la dureté du paquet de Houégbadja d'un bout à l'autre, le prudent n'entre dans 60-80 % qu'une fois le joueur aléatoire tombé à 1 %, très loin de ses 20 % planchers. Un prudent qui n'intervient qu'en danger, seuil 20/80, survit encore à 96 % : l'écart entre un joueur qui réagit et un joueur aveugle, sur cinq niveaux et trente-six saisons, est plus grand que ce que la première rédaction supposait. Mesuré sur cinq graines, jamais déduit. Aucun périmètre ni jalon déplacé. |
 | 1.3 | 6 octobre 2026 | Le plafond de 35 % par fin ne vise plus que les deux façons de perdre. Écrit « aucune fin », il contredisait les trois cibles par profil de la même section : au minimum de chaque cible, les règnes accomplis pèsent 36,7 %, donc aucun paquet de cartes n'aurait jamais pu passer le contrôle d'équilibre. Découvert en préparant les cartes de Houégbadja, avant d'en écrire une seule. Un test du simulateur vérifie désormais que le cas le plus favorable passe, pour qu'un jeu de règles impossible ne se redécouvre pas trois semaines plus tard. Aucun périmètre ni jalon déplacé. |
 | 1.2 | 6 octobre 2026 | Charte élargie pour recevoir la maquette : deux couleurs nommées (niche, puits), échelle de tailles portée à dix valeurs, 11,5 px refusé. Les contrastes sont désormais mesurés par un test qui lit la feuille de style, et non recopiés. La mesure a révélé que l'eau de la jarre n'atteignait pas le seuil graphique des WCAG contre son puits : une ligne de surface corrige le défaut. Aucun périmètre ni jalon déplacé. |
 | 1.1 | 6 octobre 2026 | D-07 révisée : l'arbitrage par un ouvrage de référence unique laisse place à des sources hiérarchisées par rang. Motif en section 4. Règles 2 et 3 réécrites, exemple d'entrée corrigé (valeur sur une seule ligne, champ `note`). Déclenché par l'écriture de la fiche de Houégbadja, qui a montré que l'ouvrage proposé ne pouvait pas tenir le rôle d'arbitre. Aucun périmètre ni jalon déplacé. |

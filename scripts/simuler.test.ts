@@ -69,7 +69,7 @@ describe('ecartsAuxCibles', () => {
   it('ne signale rien quand tout est dans les cibles', () => {
     const rapports = [
       { profil: 'aleatoire' as const, parties: 100, fins: { accompli: 30, brise: 35, deborde: 35 }, accomplis: 30, paquetsVides: 0 },
-      { profil: 'prudent' as const, parties: 100, fins: { accompli: 70, brise: 15, deborde: 15 }, accomplis: 70, paquetsVides: 0 },
+      { profil: 'prudent' as const, parties: 100, fins: { accompli: 90, brise: 5, deborde: 5 }, accomplis: 90, paquetsVides: 0 },
       { profil: 'guerrier' as const, parties: 100, fins: { accompli: 40, brise: 30, deborde: 30 }, accomplis: 40, paquetsVides: 0 },
     ];
     expect(ecartsAuxCibles(rapports)).toEqual([]);

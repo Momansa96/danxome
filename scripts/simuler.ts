@@ -23,7 +23,7 @@ export type Profil = (typeof PROFILS)[number];
 /** Cibles de la section 5 : part de règnes accomplis attendue, par profil. */
 export const CIBLES: Record<Profil, { min: number; max: number }> = {
   aleatoire: { min: 20, max: 40 },
-  prudent: { min: 60, max: 80 },
+  prudent: { min: 85, max: 98 },
   guerrier: { min: 30, max: 50 },
 };
 
