@@ -27,8 +27,23 @@ export const CIBLES: Record<Profil, { min: number; max: number }> = {
   guerrier: { min: 30, max: 50 },
 };
 
-/** Aucune fin ne doit dépasser cette part, tous profils confondus. */
+/** Aucune façon de perdre ne doit dépasser cette part, tous profils confondus. */
 export const PART_MAXIMALE_PAR_FIN = 35;
+
+/**
+ * Les fins que le plafond surveille : celles qui coupent un règne avant son terme.
+ *
+ * Le cahier écrivait « aucune fin », et ce mot-là rendait ses propres cibles impossibles.
+ * Posons chaque profil pile au minimum de sa cible — 20, 60 et 30 % de règnes accomplis :
+ * les accomplis pèsent déjà 36,7 % de l'ensemble, au-dessus des 35 %. Aucune carte, aucun
+ * réglage ne fait descendre ce nombre, puisqu'il ne dépend que des cibles elles-mêmes.
+ *
+ * Le plafond ne visait pas le règne mené à son terme. Il vise le jeu où tout le monde perd
+ * de la même façon : si les trois quarts des parties finissent sur des greniers vides, le
+ * joueur apprend une seule leçon et le reste du paquet ne sert à rien. C'est pour cela que
+ * `accompli` en sort, et que `brise` et `deborde` y restent.
+ */
+export const FINS_PLAFONNEES = ['brise', 'deborde'] as const;
 
 export interface Rapport {
   profil: Profil;
@@ -146,7 +161,7 @@ export function ecartsAuxCibles(rapports: readonly Rapport[]): string[] {
   }
 
   if (total === 0) return ecarts;
-  for (const fin of ['accompli', 'brise', 'deborde'] as const) {
+  for (const fin of FINS_PLAFONNEES) {
     const part = Math.round((parFin[fin] / total) * 1000) / 10;
     if (part > PART_MAXIMALE_PAR_FIN) {
       ecarts.push(`la fin « ${fin} » pèse ${part} %, au-delà des ${PART_MAXIMALE_PAR_FIN} % admis`);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { choix, cour } from '../engine/fixtures';
 import type { Regne } from '../engine/paquet';
-import { PROFILS, ecartsAuxCibles, simuler, simulerTousLesProfils } from './simuler';
+import { CIBLES, PROFILS, ecartsAuxCibles, simuler, simulerTousLesProfils } from './simuler';
 
 /**
  * Un règne d'essai où la guerre finit par déborder.
@@ -72,10 +72,41 @@ describe('ecartsAuxCibles', () => {
       { profil: 'prudent' as const, parties: 100, fins: { accompli: 70, brise: 15, deborde: 15 }, accomplis: 70, paquetsVides: 0 },
       { profil: 'guerrier' as const, parties: 100, fins: { accompli: 40, brise: 30, deborde: 30 }, accomplis: 40, paquetsVides: 0 },
     ];
-    // Les accomplis pèsent 140 sur 300, soit 46,7 % : au-delà des 35 % admis par fin.
-    expect(ecartsAuxCibles(rapports)).toEqual([
-      'la fin « accompli » pèse 46.7 %, au-delà des 35 % admis',
-    ]);
+    expect(ecartsAuxCibles(rapports)).toEqual([]);
+  });
+
+  /**
+   * Le contrôle qui manquait, et dont l'absence a coûté un lot entier.
+   *
+   * Un jeu de règles peut être impeccable pris une par une et impossible pris ensemble.
+   * Ici, chaque profil est posé pile au minimum de sa cible, donc dans le cas le plus
+   * favorable au plafond par fin : si ce cas-là ne passe pas, aucun paquet de cartes ne
+   * passera jamais, et l'équilibrage se poursuivrait indéfiniment contre une arithmétique
+   * qu'aucune carte ne peut fléchir.
+   */
+  it('laisse passer le cas le plus favorable, sinon aucun paquet ne pourrait jamais passer', () => {
+    const parties = 1000;
+    const rapports = PROFILS.map((profil) => {
+      const accomplis = CIBLES[profil].min;
+      const accompli = (accomplis / 100) * parties;
+      const perdues = parties - accompli;
+      return {
+        profil,
+        parties,
+        accomplis,
+        paquetsVides: 0,
+        fins: { accompli, brise: perdues / 2, deborde: perdues / 2 },
+      };
+    });
+    expect(ecartsAuxCibles(rapports)).toEqual([]);
+  });
+
+  /** Le plafond garde son objet : qu'aucune façon de perdre n'écrase les autres. */
+  it('signale une façon de perdre qui écrase les autres', () => {
+    const rapports = [
+      { profil: 'aleatoire' as const, parties: 100, fins: { accompli: 30, brise: 60, deborde: 10 }, accomplis: 30, paquetsVides: 0 },
+    ];
+    expect(ecartsAuxCibles(rapports)).toContain('la fin « brise » pèse 60 %, au-delà des 35 % admis');
   });
 
   it('signale un profil hors de sa cible', () => {
