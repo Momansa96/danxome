@@ -9,6 +9,10 @@ export const en: Dictionnaire = {
     'A narrative game about the kingdom of Danxomè: play the throne from 1625 to 1900, reign after reign.',
   chantier: 'The game is under construction. Planned release: 2 November 2026.',
   choixLangue: 'Language',
+  accueil: {
+    commencer: 'Begin the reign',
+    reglages: 'Settings',
+  },
   jeu: {
     saison: 'season {saison} of {saisons}',
     pause: 'Pause',
@@ -43,6 +47,7 @@ export const en: Dictionnaire = {
   },
   reglages: {
     titre: 'Settings',
+    retour: 'Back to home',
     effacer: 'Erase my game',
     efface: 'Game erased.',
     avertissement:

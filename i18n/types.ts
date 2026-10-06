@@ -6,6 +6,10 @@ export interface Dictionnaire {
   description: string;
   chantier: string;
   choixLangue: string;
+  accueil: {
+    commencer: string;
+    reglages: string;
+  };
   jeu: {
     /** « saison {saison} sur {saisons} ». Les accolades sont remplacées à l'affichage. */
     saison: string;
@@ -41,6 +45,8 @@ export interface Dictionnaire {
   };
   reglages: {
     titre: string;
+    /** Retour vers l'accueil : sans lui, les réglages sont une impasse. */
+    retour: string;
     effacer: string;
     efface: string;
     avertissement: string;

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { EffacerMaPartie } from '@/components/EffacerMaPartie';
 import { dictionnaire } from '@/i18n';
@@ -18,6 +19,9 @@ export default async function Reglages({ params }: { params: Promise<{ lang: str
     <main className="mur page reglages">
       <h1>{t.titre}</h1>
       <EffacerMaPartie langue={lang} />
+      <Link href={`/${lang}/`} className="retour" data-testid="retour">
+        {t.retour}
+      </Link>
     </main>
   );
 }

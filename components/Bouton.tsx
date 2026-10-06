@@ -18,8 +18,21 @@ interface Proprietes extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
 }
 
+/**
+ * L'apparence d'un bouton, détachée de l'élément qui la porte.
+ *
+ * Un lien de navigation doit ressembler au bouton principal sans en être un : rendre un
+ * `<button>` qui pousse l'historique priverait le joueur du clic du milieu, de l'ouverture
+ * dans un onglet et de l'annonce « lien » du lecteur d'écran. Sans cette fonction, la
+ * charte serait recopiée dans la page, et les deux apparences divergeraient à la première
+ * retouche.
+ */
+export function classesDeBouton(variante: VarianteDeBouton, className?: string): string {
+  return ['bouton', `bouton--${variante}`, className].filter(Boolean).join(' ');
+}
+
 export function Bouton({ variante = 'contour', children, className, ...reste }: Proprietes) {
-  const classes = ['bouton', `bouton--${variante}`, className].filter(Boolean).join(' ');
+  const classes = classesDeBouton(variante, className);
   return (
     <button type="button" className={classes} {...reste}>
       {children}

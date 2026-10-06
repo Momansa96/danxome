@@ -8,6 +8,10 @@ export const fr: Dictionnaire = {
     "Un jeu narratif sur le royaume du Danxomè : incarne le trône de 1625 à 1900, règne après règne.",
   chantier: 'Le jeu est en construction. Sortie prévue le 2 novembre 2026.',
   choixLangue: 'Langue',
+  accueil: {
+    commencer: 'Commencer le règne',
+    reglages: 'Réglages',
+  },
   jeu: {
     saison: 'saison {saison} sur {saisons}',
     pause: 'Pause',
@@ -42,6 +46,7 @@ export const fr: Dictionnaire = {
   },
   reglages: {
     titre: 'Réglages',
+    retour: 'Retour à l’accueil',
     effacer: 'Effacer ma partie',
     efface: 'Partie effacée.',
     avertissement:

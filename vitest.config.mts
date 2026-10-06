@@ -9,6 +9,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: [
+      'app/**/*.test.tsx',
       'engine/**/*.test.ts',
       'i18n/**/*.test.ts',
       'scripts/**/*.test.ts',
