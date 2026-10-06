@@ -7,8 +7,11 @@
  * d'aucune entrée de bible, ce qui permet à l'écran d'avancer sans attendre la
  * chronologie de l'ouvrage de référence.
  *
- * À supprimer quand le vrai paquet de Houégbadja arrive : ce fichier n'a pas vocation à
- * cohabiter avec le contenu définitif.
+ * Le paquet français de Houégbadja existe depuis le 6 octobre et a pris sa place : ces
+ * scènes ne servent plus qu'à l'anglais, qui n'a pas encore ses cartes. Servir le paquet
+ * français à un joueur anglophone serait pire — il y lirait une langue qu'il n'a pas
+ * choisie, et le jeu lui affirmerait en prime des faits dans un texte que personne n'a
+ * relu. Ce fichier disparaît avec la traduction, au lot 14.
  */
 import type { Regne } from '@/engine/paquet';
 import type { Carte } from '@/engine/types';
