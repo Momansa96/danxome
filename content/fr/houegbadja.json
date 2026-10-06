@@ -242,7 +242,7 @@
       "libelle": "Accepter la parcelle",
       "effets": {
         "cour": 15,
-        "greniers": -5
+        "greniers": -15
       }
     },
     "droite": {
@@ -276,7 +276,7 @@
     "droite": {
       "libelle": "Ne nommer que ton fils",
       "effets": {
-        "cour": 10,
+        "cour": 15,
         "ancetres": -5
       }
     },
@@ -385,7 +385,7 @@
       "libelle": "Fermer ta cour",
       "effets": {
         "greniers": -10,
-        "cour": -10
+        "cour": -5
       }
     },
     "verso": {
@@ -962,7 +962,7 @@
     "droite": {
       "libelle": "Renvoyer au Migan",
       "effets": {
-        "cour": -5,
+        "cour": -10,
         "tresor": 5
       }
     },
@@ -1039,7 +1039,7 @@
       "libelle": "Le laisser courir",
       "effets": {
         "cour": 10,
-        "ancetres": -5
+        "ancetres": -10
       }
     },
     "droite": {
@@ -1099,7 +1099,7 @@
       "libelle": "Fermer le marché un jour",
       "effets": {
         "tresor": -10,
-        "cour": -10,
+        "cour": -5,
         "greniers": 10
       }
     },
