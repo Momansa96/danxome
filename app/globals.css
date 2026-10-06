@@ -155,6 +155,23 @@ a {
   line-height: 1.5;
 }
 
+/* Pas d'écran sans sortie : les réglages ramènent à l'accueil. */
+.retour {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--zone-tactile);
+  margin-top: 1.5rem;
+  color: var(--kaolin);
+}
+
+/* Les deux actions de l'accueil : commencer, puis le reste. */
+.accueil-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
 .chantier {
   margin-top: auto;
   padding-top: 2rem;
@@ -330,6 +347,11 @@ a {
 }
 
 .bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
   min-height: var(--zone-tactile);
   padding: 0.5rem 0.375rem;
   border: 0;
