@@ -378,7 +378,11 @@ Ces trois lignes disent quels conseillers peuvent parler dans les cartes de ce r
   verifie_par: null
 ```
 
-Conséquence pour le jeu : dans le règne de Houégbadja, ni Mêhou ni Yovogan. Le roi conduit lui-même ses guerriers (LH p. 58-59 env.), donc pas de chef de guerre non plus tant qu'une source n'en donne pas un. Les voix disponibles et sourcées sont le Migan, le prince Akaba, le gardien de la source, le tambourinaire, un dokpègan, les chefs alliés.
+Conséquence pour le jeu : dans le règne de Houégbadja, ni Mêhou ni Yovogan. Le roi conduit lui-même ses guerriers (LH p. 58-59 env.).
+
+**Corrigé le 6 octobre.** Cette fiche concluait aussi à l'absence de chef de guerre, faute de source. Le texte complet de Le Hérissé en donne deux : le Gaou et le Posou apparaissent dans les récits de guerre dès les premiers rois (LH p. 66-67 env., entrée `cour/gaou-posou` dans la fiche d'Agadja). Ils sont donc disponibles ici.
+
+Les voix disponibles et sourcées sont le Migan, le Gaou et le Posou, le prince Akaba, le gardien de la source, le tambourinaire, un dokpègan, les chefs alliés.
 
 ## Divergences entre les sources
 

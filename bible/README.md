@@ -7,7 +7,7 @@ La bible est la seule source de vérité historique du jeu (décision D-07). Le 
 | Fichier | Règne | État |
 | --- | --- | --- |
 | `houegbadja.md` | Houégbadja | Première version le 6 octobre, non relue par un historien |
-| `agadja.md` | Agadja | Ébauche le 6 octobre : emblème et devise seuls. À écrire le mardi 13 octobre |
+| `agadja.md` | Agadja | Première version le 6 octobre, non relue par un historien |
 | `ghezo.md` | Ghézo | À écrire le jeudi 15 octobre |
 | `behanzin.md` | Béhanzin | À écrire le lundi 19 octobre |
 | `hangbe.md` | Hangbè | À écrire le mercredi 21 octobre |
@@ -31,7 +31,7 @@ Aucun ouvrage unique n'arbitre. La règle a changé le 6 octobre (décision D-07
 | Rang | Sources | Servent à |
 | --- | --- | --- |
 | 1 | Travaux d'historiens en accès libre, béninois en priorité | Les entrées `atteste` |
-| 2 | Le Hérissé, *L'ancien royaume du Dahomey*, 1911, sur Gallica | Les entrées `tradition` |
+| 2 | Le Hérissé, *L'ancien royaume du Dahomey*, 1911, Gallica ark:/12148/bpt6k209284r | Les entrées `tradition` |
 | 3 | Piqué et Rainer, *Palace Sculptures of Abomey*, Getty | Les bas-reliefs et les emblèmes |
 
 Wikipédia et les sites de voyage servent à trouver des sources, jamais de source.
