@@ -28,15 +28,20 @@ export interface Entree {
   enonce: string;
   statut: StatutBible;
   source: string;
-  /** L'autre version, quand les sources divergent. */
+  /** L'autre version, quand les sources divergent. Obligatoire si le statut est debattu. */
   variante: string | null;
+  /** Nuance, doute de lecture, renvoi. Facultatif : une entrée peut ne pas en porter. */
+  note: string | null;
   /** Nom et date du relecteur. Null tant qu'aucun humain compétent n'a relu. */
   verifie_par: string | null;
 }
 
 const OBLIGATOIRES: readonly string[] = ['id', 'enonce', 'statut', 'source'];
+/** Attendus dans chaque entrée, mais dont la valeur peut être null. */
 const NULLABLES: readonly string[] = ['variante', 'verifie_par'];
-const CHAMPS = new Set([...OBLIGATOIRES, ...NULLABLES]);
+/** Peuvent manquer tout à fait. */
+const FACULTATIFS: readonly string[] = ['note'];
+const CHAMPS = new Set([...OBLIGATOIRES, ...NULLABLES, ...FACULTATIFS]);
 
 const ENTREE = /^-\s+([a-z_]+):\s*(.*)$/;
 const CHAMP = /^\s+([a-z_]+):\s*(.*)$/;
@@ -154,6 +159,12 @@ function assembler(enCours: EnCours, refuser: (quoi: string) => never): Entree {
   for (const champ of [...OBLIGATOIRES, ...NULLABLES]) {
     if (!enCours.valeurs.has(champ)) refuser(`le champ « ${champ} » manque à cette entrée`);
   }
+  // Règle du README de la bible : « debattu » annonce que les sources se contredisent.
+  // Sans la version concurrente, l'entrée annonce un désaccord qu'elle ne montre pas, et
+  // le carnet du joueur, qui doit afficher les deux versions, n'a rien à montrer.
+  if (enCours.valeurs.get('statut') === 'debattu' && enCours.valeurs.get('variante') === null) {
+    refuser("le statut « debattu » exige une variante : l'autre version des sources");
+  }
   const lire = (champ: string): string => {
     const valeur = enCours.valeurs.get(champ);
     if (valeur === undefined || valeur === null) refuser(`le champ « ${champ} » est absent`);
@@ -165,6 +176,7 @@ function assembler(enCours: EnCours, refuser: (quoi: string) => never): Entree {
     statut: lire('statut') as StatutBible,
     source: lire('source'),
     variante: enCours.valeurs.get('variante') ?? null,
+    note: enCours.valeurs.get('note') ?? null,
     verifie_par: enCours.valeurs.get('verifie_par') ?? null,
   };
 }

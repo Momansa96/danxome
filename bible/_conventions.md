@@ -6,9 +6,16 @@ Une seule orthographe par nom, dans tout le jeu et dans tout le dépôt. Les var
 | --- | --- |
 | Danxomè | Danhomè, Dahomey, Danxomɛ̀ |
 | Abomey | Agbomè |
-| Houégbadja | Houegbadja, Wegbaja |
+| Alladahonou | Aladahonou, Alladaxonu |
+| Guédévi | Ghèdèvi, Gedevi |
+| Houawé | Houa-houè, Huawé |
+| Gangnihessou | Ganhèhèsou, Ganyèhesu |
+| Dakodonou | Dako, Dakodonu |
+| Houégbadja | Ouêgbadja, Huégbaja, Hwegbadza, Wegbaja ; nom de prince : Aho |
+| Akpahè | Kpahé |
+| Agrigomè | Agrigômè |
 | Akaba | Houessou Akaba |
-| Hangbè | Hangbé, Tassi Hangbé |
+| Hangbè | Hangbé, Ahangbè, Tasi Hangbé, Tassi Hangbé |
 | Agadja | Agaja |
 | Tegbessou | Tégbéssou, Tegbesu |
 | Kpengla | Kpingla |
@@ -20,8 +27,6 @@ Une seule orthographe par nom, dans tout le jeu et dans tout le dépôt. Les var
 | Agoli-Agbo | |
 | Ouidah | Whydah, Juda |
 | Oyo | |
-| Gédévi | Gedevi, Guédévi |
-| Dan | |
 
 ## Règles
 

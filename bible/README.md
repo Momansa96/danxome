@@ -6,7 +6,7 @@ La bible est la seule source de vérité historique du jeu (décision D-07). Le 
 
 | Fichier | Règne | État |
 | --- | --- | --- |
-| `houegbadja.md` | Houégbadja | Écrite le 6 octobre, onze entrées, aucune relue |
+| `houegbadja.md` | Houégbadja | Première version le 6 octobre, non relue par un historien |
 | `agadja.md` | Agadja | À écrire le mardi 13 octobre |
 | `ghezo.md` | Ghézo | À écrire le jeudi 15 octobre |
 | `behanzin.md` | Béhanzin | À écrire le lundi 19 octobre |
@@ -18,18 +18,36 @@ La bible est la seule source de vérité historique du jeu (décision D-07). Le 
 - id: ghezo/oyo-1823
   enonce: Ghézo met fin au tribut versé à Oyo en 1823.
   statut: atteste        # atteste | tradition | debattu
-  source: référence, page à relever
-  variante: null         # l'autre version, quand les sources divergent
+  source: sigle de la source et page
+  variante: null         # l'autre version, obligatoire si le statut est debattu
+  note: null             # facultatif : nuance, doute de lecture, renvoi
   verifie_par: null      # nom et date, tant qu'aucun humain compétent n'a relu
 ```
 
+## Les sources, par rang
+
+Aucun ouvrage unique n'arbitre : la règle a changé le 6 octobre, faute d'accès à un livre de synthèse.
+
+| Rang | Sources | Servent à |
+| --- | --- | --- |
+| 1 | Travaux d'historiens en accès libre, béninois en priorité | Les entrées `atteste` |
+| 2 | Le Hérissé, *L'ancien royaume du Dahomey*, 1911, sur Gallica | Les entrées `tradition` |
+| 3 | Piqué et Rainer, *Palace Sculptures of Abomey*, Getty | Les bas-reliefs et les emblèmes |
+
+Wikipédia et les sites de voyage servent à trouver des sources, jamais de source.
+
+## Les statuts
+
+- `atteste` : un travail de rang 1 l'affirme comme un fait, ou l'auteur d'une source le constate lui-même sur place.
+- `tradition` : rapporté comme récit, sans autre preuve.
+- `debattu` : les sources lues se contredisent. Le champ `variante` donne l'autre version.
+
 ## Les règles
 
-1. Une affirmation, une ligne.
-2. L'ouvrage de référence tranche. Quand il est muet, une source complémentaire nommée est admise et l'entrée porte la mention « hors référence ». Wikipédia sert à trouver des sources, jamais de source.
-3. En cas de divergence, l'entrée retient la version de l'ouvrage de référence et note l'autre dans `variante`.
+1. Une entrée par fait ou par épisode.
+2. Quand deux sources de rang 1 se contredisent, l'entrée garde les deux versions et le carnet du joueur aussi. Quand une source de rang 1 contredit Le Hérissé, la version de rang 1 passe dans `enonce` et l'autre dans `variante`.
+3. Une attribution à un roi rapportée par la seule tradition reste `tradition`, même si l'institution elle-même est attestée. La nuance va dans `note`.
 4. Les dates de règne s'affichent toujours avec « vers ».
 5. L'orthographe des noms suit `_conventions.md`, sans exception.
-6. Aucune entrée n'est écrite de mémoire : elle part d'une source ouverte sous les yeux.
-
-L'ouvrage de référence proposé est *Palace Sculptures of Abomey: History Told on Walls* (Francesca Piqué et Leslie H. Rainer, Getty). Ce choix reste à confirmer.
+6. Aucune entrée n'est écrite de mémoire : elle part d'une source ouverte sous les yeux. Ce qui n'est pas sourcé va dans la section « Ce qui manque » de la fiche, pas dans une entrée.
+7. Chaque fiche liste ses sources avec un sigle, signale les biais connus et les pages estimées.

@@ -98,6 +98,53 @@ describe('lireFiche', () => {
   });
 });
 
+describe('le champ note, facultatif', () => {
+  function bloc(corps: string) {
+    return '```yaml\n' + corps + '\n```\n';
+  }
+
+  const SANS_NOTE = '- id: a/b\n  enonce: E.\n  statut: atteste\n  source: S\n  variante: null\n  verifie_par: null';
+
+  it('accepte une entrée sans note', () => {
+    expect(lireFiche(bloc(SANS_NOTE), 'f.md')[0]?.note).toBeNull();
+  });
+
+  it('lit la note quand elle est là', () => {
+    const corps = SANS_NOTE + '\n  note: Page estimée, à confirmer.';
+    expect(lireFiche(bloc(corps), 'f.md')[0]?.note).toBe('Page estimée, à confirmer.');
+  });
+
+  it('accepte une note explicitement nulle', () => {
+    expect(lireFiche(bloc(SANS_NOTE + '\n  note: null'), 'f.md')[0]?.note).toBeNull();
+  });
+});
+
+/**
+ * Règle du README de la bible : un statut « debattu » dit que les sources se
+ * contredisent. Sans la version concurrente, l'entrée annonce un désaccord qu'elle ne
+ * montre pas, et le carnet du joueur n'a rien à afficher.
+ */
+describe('la variante d une entrée débattue', () => {
+  function bloc(corps: string) {
+    return '```yaml\n' + corps + '\n```\n';
+  }
+
+  it('refuse un statut debattu sans variante', () => {
+    const corps = '- id: a/b\n  enonce: E.\n  statut: debattu\n  source: S\n  variante: null\n  verifie_par: null';
+    expect(() => lireFiche(bloc(corps), 'f.md')).toThrow(BIBLE_ILLISIBLE);
+  });
+
+  it('accepte un statut debattu qui porte sa variante', () => {
+    const corps = '- id: a/b\n  enonce: E.\n  statut: debattu\n  source: S\n  variante: L autre version.\n  verifie_par: null';
+    expect(lireFiche(bloc(corps), 'f.md')).toHaveLength(1);
+  });
+
+  it('laisse une entrée attestée sans variante', () => {
+    const corps = '- id: a/b\n  enonce: E.\n  statut: atteste\n  source: S\n  variante: null\n  verifie_par: null';
+    expect(lireFiche(bloc(corps), 'f.md')).toHaveLength(1);
+  });
+});
+
 describe('identifiants', () => {
   it('rassemble les identifiants de plusieurs fiches', () => {
     expect(identifiants(lireFiche(fiche, 'f.md'))).toEqual(
