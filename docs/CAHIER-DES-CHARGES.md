@@ -1,6 +1,6 @@
 # Danxomè — La Jarre percée : cahier des charges
 
-Version 1.2 du 6 octobre 2026. Sortie publique visée : lundi 2 novembre 2026.
+Version 1.3 du 6 octobre 2026. Sortie publique visée : lundi 2 novembre 2026.
 
 ## 1. À quoi sert ce document
 
@@ -232,7 +232,9 @@ Dix mille parties simulées par règne, avec trois profils de joueur automatique
 | Prudent | 60 à 80 % |
 | Guerrier | 30 à 50 % |
 
-Aucune fin ne doit dépasser 35 % des parties, tous profils confondus.
+Aucune **façon de perdre** ne doit dépasser 35 % des parties, tous profils confondus : ni le règne brisé, ni le règne débordé. Le règne accompli n'est pas plafonné.
+
+La première rédaction disait « aucune fin », et ce mot-là rendait les trois cibles ci-dessus inatteignables. Avec chaque profil pile à son minimum — 20, 60 et 30 % — les règnes accomplis pèsent déjà 36,7 % de l'ensemble. Aucune carte ne fait descendre ce nombre : il ne dépend que des cibles. Le plafond visait le jeu où tout le monde perd de la même façon, pas le règne mené à son terme.
 
 ## 6. Écrans
 
@@ -665,5 +667,6 @@ Appareils de référence : un Android d'entrée de gamme avec Chrome, un iPhone 
 | Version | Date | Changement |
 | --- | --- | --- |
 | 1.0 | 5 octobre 2026 | Création |
+| 1.3 | 6 octobre 2026 | Le plafond de 35 % par fin ne vise plus que les deux façons de perdre. Écrit « aucune fin », il contredisait les trois cibles par profil de la même section : au minimum de chaque cible, les règnes accomplis pèsent 36,7 %, donc aucun paquet de cartes n'aurait jamais pu passer le contrôle d'équilibre. Découvert en préparant les cartes de Houégbadja, avant d'en écrire une seule. Un test du simulateur vérifie désormais que le cas le plus favorable passe, pour qu'un jeu de règles impossible ne se redécouvre pas trois semaines plus tard. Aucun périmètre ni jalon déplacé. |
 | 1.2 | 6 octobre 2026 | Charte élargie pour recevoir la maquette : deux couleurs nommées (niche, puits), échelle de tailles portée à dix valeurs, 11,5 px refusé. Les contrastes sont désormais mesurés par un test qui lit la feuille de style, et non recopiés. La mesure a révélé que l'eau de la jarre n'atteignait pas le seuil graphique des WCAG contre son puits : une ligne de surface corrige le défaut. Aucun périmètre ni jalon déplacé. |
 | 1.1 | 6 octobre 2026 | D-07 révisée : l'arbitrage par un ouvrage de référence unique laisse place à des sources hiérarchisées par rang. Motif en section 4. Règles 2 et 3 réécrites, exemple d'entrée corrigé (valeur sur une seule ligne, champ `note`). Déclenché par l'écriture de la fiche de Houégbadja, qui a montré que l'ouvrage proposé ne pouvait pas tenir le rôle d'arbitre. Aucun périmètre ni jalon déplacé. |
