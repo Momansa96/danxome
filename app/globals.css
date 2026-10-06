@@ -10,9 +10,11 @@
   --rouge: #c9281c; /* alerte, statut « inventé » */
   --jaune: #f2b418; /* action principale, statut « tradition » */
 
-  /* Les polices définitives sont Andika et Gentium Book Plus (voir docs/POLICES.md). */
-  --police-interface: Andika, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --police-recit: 'Gentium Book Plus', Georgia, 'Times New Roman', serif;
+  /* Servies avec le site, jamais depuis un service tiers : app/polices/PROVENANCE.md
+     dit d'où elles viennent et pourquoi leur nom diffère de celui de SIL. Les replis
+     restent en place : display swap affiche le texte avant l'arrivée du fichier. */
+  --police-interface: var(--danxome-sans), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --police-recit: var(--danxome-serif), Georgia, 'Times New Roman', serif;
 
   --taille-1: 0.78125rem; /* 12,5 px */
   --taille-2: 0.875rem; /* 14 px */

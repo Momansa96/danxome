@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { dictionnaire } from '@/i18n';
 import { LANGUES, estLangue } from '@/i18n/config';
+import { classeDesPolices } from '../polices';
 import '../globals.css';
 
 // Seules /fr/ et /en/ existent : tout autre segment est une page introuvable.
@@ -36,7 +37,7 @@ export default async function LangueLayout({
   if (!estLangue(lang)) notFound();
 
   return (
-    <html lang={lang}>
+    <html lang={lang} className={classeDesPolices}>
       <body>{children}</body>
     </html>
   );
