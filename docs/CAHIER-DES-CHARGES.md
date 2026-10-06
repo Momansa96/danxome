@@ -1,6 +1,6 @@
 # Danxomè — La Jarre percée : cahier des charges
 
-Version 1.0 du 5 octobre 2026. Sortie publique visée : lundi 2 novembre 2026.
+Version 1.1 du 6 octobre 2026. Sortie publique visée : lundi 2 novembre 2026.
 
 ## 1. À quoi sert ce document
 
@@ -15,7 +15,7 @@ Trois règles de fonctionnement :
 ### Quatre points à trancher avant mardi soir
 
 - [ ] Le titre (décision D-01), parce qu'il conditionne le nom de domaine.
-- [ ] L'ouvrage de référence historique proposé en section 4.
+- [x] L'ouvrage de référence historique proposé en section 4. *Tranché le 6 octobre : pas d'ouvrage unique, des sources hiérarchisées par rang (section 4, journal section 15).*
 - [ ] Le nom de domaine, une fois le titre fixé.
 - [ ] Ta charge réelle : le planning suppose environ 20 heures par semaine.
 
@@ -69,7 +69,7 @@ Les décisions marquées « à confirmer » sont des choix par défaut, posés p
 | D-04 | Français et anglais à la sortie | Verrouillé |
 | D-05 | Aucun compte, aucune donnée personnelle, sauvegarde sur le téléphone | Verrouillé |
 | D-06 | Site statique, aucun appel à une IA pendant le jeu | Verrouillé |
-| D-07 | Une seule source de vérité historique : la bible du dépôt, arbitrée par un ouvrage de référence | Verrouillé ; ouvrage à confirmer |
+| D-07 | Une seule source de vérité historique : la bible du dépôt, adossée à des sources hiérarchisées par rang | Verrouillé ; révisé le 6 octobre, voir section 15 |
 | D-08 | La relecture par un historien est recherchée mais ne bloque pas la sortie | Verrouillé |
 | D-09 | Hébergement Vercel avec un nom de domaine propre | Verrouillé |
 | D-10 | Next.js en export statique, TypeScript strict | Verrouillé |
@@ -89,36 +89,41 @@ Une entrée a toujours la même forme :
 
 ```yaml
 - id: ghezo/oyo-1823
-  enonce: Ghézo met fin au tribut
-    versé à Oyo en 1823.
-  statut: atteste
-  source: référence, page à relever
-  variante: null
-  verifie_par: null
+  enonce: Ghézo met fin au tribut versé à Oyo en 1823.
+  statut: atteste        # atteste | tradition | debattu
+  source: sigle de la source et page
+  variante: null         # l'autre version, obligatoire si le statut est debattu
+  note: null             # facultatif : nuance, doute de lecture, renvoi
+  verifie_par: null      # nom et date, tant qu'aucun humain compétent n'a relu
 ```
 
 Le champ `statut` vaut `atteste`, `tradition` ou `debattu`. Le champ `verifie_par` reste vide tant qu'aucun humain compétent n'a relu la ligne.
 
-### Second étage : un ouvrage de référence unique
+**Une valeur tient sur une seule ligne.** Le lecteur de `scripts/bible.ts` ne couvre que cette forme et refuse tout le reste au lieu de le deviner : un lecteur permissif ferait passer une entrée mal écrite pour valide, et une carte citerait alors une source qui ne dit pas ce qu'elle prétend. Un commentaire de fin de ligne commence par une espace puis un dièse.
 
-Quand deux sources se contredisent sur une date, un nom ou un ordre des faits, un seul livre tranche. Ouvrage proposé : *Palace Sculptures of Abomey: History Told on Walls*, de Francesca Piqué et Leslie H. Rainer, publié par le Getty ([fiche et PDF gratuit](https://www.getty.edu/publications/virtuallibrary/0892365692.html)).
+### Second étage : des sources hiérarchisées par rang
 
-| Critère | Ce livre |
-| --- | --- |
-| Légitimité | Écrit à la suite de quatre ans de collaboration entre le ministère béninois de la Culture et le Getty Conservation Institute |
-| Accès | PDF gratuit et légal sur le site de l'éditeur |
-| Adéquation | Il porte sur les bas-reliefs, la matière visuelle du jeu, et raconte l'histoire du royaume |
-| Limite 1 | Il est en anglais |
-| Limite 2 | Le PDF n'a pas pu être ouvert pendant la rédaction de ce document : sa chronologie reste à relever jeudi 8 octobre |
-| Limite 3 | Il ne couvre sans doute pas en détail l'exil de Béhanzin ni le règne de Hangbè |
+Aucun ouvrage unique n'arbitre. Les sources sont classées par rang, et c'est le rang qui tranche quand deux versions s'opposent.
 
-Si tu préfères une référence en français, l'alternative est l'*Histoire générale de l'Afrique* de l'UNESCO, volumes V à VII, gratuits eux aussi. Elle est plus dispersée : le royaume y est traité dans plusieurs chapitres, dont la couverture reste à vérifier.
+| Rang | Sources | Servent à |
+| --- | --- | --- |
+| 1 | Travaux d'historiens en accès libre, béninois en priorité | Les entrées `atteste` |
+| 2 | Le Hérissé, *L'ancien royaume du Dahomey*, 1911, sur Gallica | Les entrées `tradition` |
+| 3 | Piqué et Rainer, *Palace Sculptures of Abomey*, Getty | Les bas-reliefs et les emblèmes |
+
+Chaque fiche liste ses propres sources avec un sigle, signale les biais connus de chacune et marque les pages estimées. Le détail de la règle vit dans `bible/README.md` ; cette section en fixe le principe.
+
+**Pourquoi ce changement.** La version précédente faisait trancher un livre unique, proposé en la personne de l'ouvrage du Getty. La fiche de Houégbadja, écrite le 6 octobre, a montré que ce livre ne pouvait pas tenir ce rôle : c'est un ouvrage de conservation, pas une monographie d'histoire, et le règne y tient en un paragraphe. L'arbitrage par un ouvrage unique aurait donc appauvri la fiche au lieu de l'assurer. Le livre reste utile pour ce qu'il traite réellement, les bas-reliefs et les emblèmes, d'où son rang 3.
+
+**Ce que le rang change pour le joueur.** Une source de rang 2 rapporte un récit, pas un fait établi : la chronique du règne de Houégbadja vient des traditions de la famille royale, recueillies par un administrateur colonial en 1911. Classer cette source au rang 2 fait que ces entrées portent le statut `tradition`, et c'est ce statut que le verso montre. Sous l'ancienne règle, les mêmes récits seraient passés pour attestés.
+
+Le PDF de l'ouvrage du Getty n'est pas versionné : il pèse onze mégaoctets et il n'est pas à nous. La bible le cite, elle ne le remplace pas.
 
 ### Les neuf règles
 
 1. **Une affirmation, une ligne.** Chaque fait de la bible porte un identifiant, un statut, une source et un champ de vérification.
-2. **Hors référence.** Quand l'ouvrage de référence est muet, une source complémentaire est admise si elle est nommée, et l'entrée porte la mention « hors référence ». L'ordre de préférence est : travaux d'historiens (Robin Law, Edna Bay), revues savantes, institutions. Wikipédia sert à trouver des sources, jamais de source.
-3. **Divergence.** La bible retient la version de l'ouvrage de référence et note l'autre dans `variante`. Le carnet du joueur montre les deux.
+2. **Sources nommées.** Toute source entre dans la fiche avec un sigle, son rang et ce qu'elle apporte. Une page estimée se marque comme telle. Wikipédia et les sites de voyage servent à trouver des sources, jamais de source.
+3. **Divergence.** Quand une source de rang supérieur contredit une source de rang inférieur, sa version va dans `enonce` et l'autre dans `variante`. Quand deux sources de même rang se contredisent, l'entrée passe en `debattu` et garde les deux versions. Un statut `debattu` sans `variante` est refusé à la validation : annoncer un désaccord sans montrer l'autre version ne laisse rien à afficher au carnet du joueur.
 4. **Dates.** Les dates de règne s'affichent toujours avec « vers ».
 5. **Orthographe.** Une seule table, `bible/_conventions.md`, fixe l'écriture des noms : Danxomè, Houégbadja, Agadja, Ghézo, Glèlè, Béhanzin, Hangbè.
 6. **Statut des cartes.** Une carte est `atteste`, `tradition` ou `invente`. Les deux premières exigent une source. La troisième n'en a pas, et le verso le dit au joueur.
@@ -562,7 +567,7 @@ Le journal de fabrication paraît le mardi, le jeudi et le dimanche.
 | Lun. 5 | Conception et cahier des charges. Trancher les quatre points de la section 1 |
 | Mar. 6 | Dépôt, Next.js, TypeScript strict, contrôle automatique à chaque commit. Premier déploiement, domaine branché. Test des polices |
 | Mer. 7 | Moteur : types, hasard reproductible, fonction `jouer`, fins, tests |
-| Jeu. 8 | Chronologie relevée dans l'ouvrage de référence. Fiche de bible de Houégbadja. Schéma et validateur du contenu |
+| Jeu. 8 | ~~Chronologie et fiche de Houégbadja~~ — faits le 6 octobre. Schéma et validateur du contenu, faits le 5 |
 | Ven. 9 | Écran de jeu brut, branché sur le moteur : carte, glissement, jarre |
 | Sam. 10 | Quarante cartes de Houégbadja. Simulateur. Vingt premiers glyphes |
 | Dim. 11 | Tutoriel, sauvegarde locale. Revue de la semaine |
@@ -651,3 +656,4 @@ Appareils de référence : un Android d'entrée de gamme avec Chrome, un iPhone 
 | Version | Date | Changement |
 | --- | --- | --- |
 | 1.0 | 5 octobre 2026 | Création |
+| 1.1 | 6 octobre 2026 | D-07 révisée : l'arbitrage par un ouvrage de référence unique laisse place à des sources hiérarchisées par rang. Motif en section 4. Règles 2 et 3 réécrites, exemple d'entrée corrigé (valeur sur une seule ligne, champ `note`). Déclenché par l'écriture de la fiche de Houégbadja, qui a montré que l'ouvrage proposé ne pouvait pas tenir le rôle d'arbitre. Aucun périmètre ni jalon déplacé. |

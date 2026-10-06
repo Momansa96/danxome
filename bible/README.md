@@ -26,7 +26,7 @@ La bible est la seule source de vérité historique du jeu (décision D-07). Le 
 
 ## Les sources, par rang
 
-Aucun ouvrage unique n'arbitre : la règle a changé le 6 octobre, faute d'accès à un livre de synthèse.
+Aucun ouvrage unique n'arbitre. La règle a changé le 6 octobre (décision D-07, journal du cahier des charges). Le motif n'est pas un défaut d'accès — l'ouvrage du Getty a été lu depuis — mais sa nature : c'est un livre de conservation, pas une monographie d'histoire, et le règne de Houégbadja y tient en un paragraphe. Il garde le rang 3, pour ce qu'il traite réellement.
 
 | Rang | Sources | Servent à |
 | --- | --- | --- |
