@@ -449,3 +449,53 @@ a {
 .statut--invente .statut-carre {
   background: var(--rouge);
 }
+
+/* ------------------------------------------------------------------------- *
+ * Glyphes et leurs deux ambiances (cahier des charges, section 8).
+ * ------------------------------------------------------------------------- */
+
+.glyphe {
+  display: block;
+  line-height: 0;
+}
+
+.glyphe svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Sur le mur : une ombre portée imite le relief creusé dans la terre. */
+.glyphe--mur svg {
+  filter: drop-shadow(0 0.125rem 0 rgb(0 0 0 / 35%));
+}
+
+/* Sur la tenture : un liseré clair imite la couture de l'appliqué. Continu pour
+   l'instant — un filtre CSS ne sait pas pointiller une silhouette quelconque. */
+.glyphe--tenture svg {
+  filter:
+    drop-shadow(0 0.0625rem 0 var(--kaolin)) drop-shadow(0 -0.0625rem 0 var(--kaolin))
+    drop-shadow(0.0625rem 0 0 var(--kaolin)) drop-shadow(-0.0625rem 0 0 var(--kaolin));
+}
+
+.carte-glyphe {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 1.625rem 1.875rem 1rem;
+}
+
+.carte-glyphe .glyphe {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glyphe svg {
+    filter: none;
+  }
+}

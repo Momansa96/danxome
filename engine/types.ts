@@ -25,6 +25,8 @@ export interface Carte {
   saison?: number;
   conseiller: string;
   texte: string;
+  /** Nom du glyphe montré dans la niche. Absent, la niche reste nue. */
+  glyphe?: string;
   requiert?: string[];
   exclut?: string[];
   gauche: Choix;

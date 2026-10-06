@@ -11,6 +11,7 @@
  * circuit de la section 9 du cahier.
  */
 import { NIVEAUX } from '../engine/niveaux';
+import { NOMS_DE_GLYPHES } from '../glyphs';
 
 export const LIMITE_TEXTE = 160;
 export const LIMITE_LIBELLE = 28;
@@ -36,6 +37,8 @@ export interface Contexte {
   /** Identifiants réellement présents dans la bible. */
   bible: Set<string>;
 }
+
+const GLYPHES = new Set(NOMS_DE_GLYPHES);
 
 export function validerCartes(brutes: unknown, contexte: Contexte): Probleme[] {
   if (!Array.isArray(brutes)) {
@@ -102,6 +105,13 @@ function controlerTexte(carte: Record<string, unknown>, signaler: (quoi: string)
     signaler('texte absent');
   } else if (longueur(texte) > LIMITE_TEXTE) {
     signaler(`texte de ${longueur(texte)} caractères, la limite est ${LIMITE_TEXTE}`);
+  }
+
+  // Une carte qui cite un dessin inexistant laisserait un trou dans la niche, et ce trou
+  // ne se verrait qu'à l'écran, longtemps après la relecture.
+  const glyphe = carte['glyphe'];
+  if (glyphe !== undefined && (typeof glyphe !== 'string' || !GLYPHES.has(glyphe))) {
+    signaler(`le glyphe « ${String(glyphe)} » n'existe pas dans glyphs/`);
   }
 }
 

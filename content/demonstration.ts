@@ -19,6 +19,7 @@ const SAISONS = 6;
 const FR: Carte[] = [
   {
     id: 'demonstration/greniers',
+    glyphe: 'Greniers',
     regne: 'demonstration',
     type: 'cour',
     conseiller: 'Le Migan, premier ministre',
@@ -29,6 +30,7 @@ const FR: Carte[] = [
   },
   {
     id: 'demonstration/rumeur',
+    glyphe: 'Cour',
     regne: 'demonstration',
     type: 'cour',
     conseiller: 'La Kpojito, mère du roi',
@@ -39,6 +41,7 @@ const FR: Carte[] = [
   },
   {
     id: 'demonstration/recrues',
+    glyphe: 'Armee',
     regne: 'demonstration',
     type: 'cour',
     conseiller: 'Le Gaou, chef de guerre',
@@ -49,6 +52,7 @@ const FR: Carte[] = [
   },
   {
     id: 'demonstration/libation',
+    glyphe: 'Ancetres',
     regne: 'demonstration',
     type: 'cour',
     conseiller: 'Le gardien des tombes',
@@ -59,6 +63,7 @@ const FR: Carte[] = [
   },
   {
     id: 'demonstration/sel',
+    glyphe: 'Tresor',
     regne: 'demonstration',
     type: 'cour',
     conseiller: 'Le Yovogan, maître du port',
@@ -69,6 +74,7 @@ const FR: Carte[] = [
   },
   {
     id: 'demonstration/puits',
+    glyphe: 'Source',
     regne: 'demonstration',
     type: 'cour',
     conseiller: 'Le Migan, premier ministre',

@@ -159,3 +159,18 @@ describe('validerTraductions', () => {
     expect(validerTraductions(['a'], ['a', 'b'], 'houegbadja')).toHaveLength(1);
   });
 });
+
+describe('le glyphe', () => {
+  it('accepte une carte sans glyphe : la niche reste nue', () => {
+    expect(validerCartes([carte()], contexte)).toEqual([]);
+  });
+
+  it('accepte un glyphe qui existe', () => {
+    expect(problemes([carte({ glyphe: 'Poisson' })])).toEqual([]);
+  });
+
+  /** Sinon l'écran afficherait un trou, et le défaut ne se verrait qu'à l'usage. */
+  it('refuse un glyphe qui n existe pas', () => {
+    expect(problemes([carte({ glyphe: 'Licorne' })])).toHaveLength(1);
+  });
+});
