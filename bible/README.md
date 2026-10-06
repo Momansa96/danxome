@@ -7,7 +7,7 @@ La bible est la seule source de vérité historique du jeu (décision D-07). Le 
 | Fichier | Règne | État |
 | --- | --- | --- |
 | `houegbadja.md` | Houégbadja | Première version le 6 octobre, non relue par un historien |
-| `agadja.md` | Agadja | À écrire le mardi 13 octobre |
+| `agadja.md` | Agadja | Ébauche le 6 octobre : emblème et devise seuls. À écrire le mardi 13 octobre |
 | `ghezo.md` | Ghézo | À écrire le jeudi 15 octobre |
 | `behanzin.md` | Béhanzin | À écrire le lundi 19 octobre |
 | `hangbe.md` | Hangbè | À écrire le mercredi 21 octobre |
