@@ -167,6 +167,46 @@ function magasin(): Storage {
   };
 }
 
+/**
+ * Règle 6 de la section 4 : une carte inventée n'a pas de source, et le verso le dit au
+ * joueur. Le verso n'existe pas encore, et le jeu est pourtant en ligne : tant qu'aucune
+ * carte du règne n'affirme quoi que ce soit d'historique, l'écran le dit lui-même.
+ *
+ * L'avertissement se déduit du contenu et non d'un drapeau : il disparaîtra tout seul le
+ * jour où une carte attestée entrera dans le paquet, sans que personne ait à y penser.
+ */
+describe("l'avertissement des scènes inventées", () => {
+  it('se montre quand toutes les cartes du règne sont inventées', () => {
+    poser();
+    expect(screen.getByTestId('tout-invente')).toBeTruthy();
+    expect(screen.getByText(/Le jeu n'affirme encore rien d'historique/)).toBeTruthy();
+  });
+
+  it('disparaît dès qu une seule carte est attestée', () => {
+    const avecAtteste: Regne = {
+      ...regne,
+      cartes: [
+        ...regne.cartes.slice(1),
+        histoire('h-0', 0, {
+          gauche: choix('Payer le tribut'),
+          droite: choix('Refuser le tribut'),
+          verso: { statut: 'atteste', texte: 'Fait daté.', source: 'houegbadja/regne' },
+        }),
+      ],
+    };
+    poser({ regne: avecAtteste });
+    expect(screen.queryByTestId('tout-invente')).toBeNull();
+  });
+
+  it('se tait une fois le règne fini', () => {
+    poser();
+    for (let saison = 0; saison < regne.saisons; saison += 1) {
+      fireEvent.click(screen.getAllByTestId('choix')[0] as HTMLElement);
+    }
+    expect(screen.queryByTestId('tout-invente')).toBeNull();
+  });
+});
+
 describe('la sauvegarde', () => {
   it('range la partie après chaque choix', () => {
     const ou = magasin();

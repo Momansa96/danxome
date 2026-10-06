@@ -30,6 +30,8 @@ export interface Dictionnaire {
     };
     /** Les trois indices des trois premières saisons (cahier des charges, section 6). */
     tutoriel: [string, string, string];
+    /** Montré tant qu'aucune carte du règne n'affirme quoi que ce soit d'historique. */
+    toutInvente: string;
   };
   reglages: {
     titre: string;

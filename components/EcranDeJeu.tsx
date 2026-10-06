@@ -77,6 +77,17 @@ export function EcranDeJeu({ regne, nom, langue, graine, depart, magasin }: Prop
   /** Les trois premières saisons portent un indice, puis le jeu se tait (section 6). */
   const indice = fin === null ? t.tutoriel[etat.saison] : undefined;
 
+  /**
+   * Règle 6 de la section 4 : une carte inventée n'a pas de source, et le verso le dit au
+   * joueur. Le verso n'existe pas encore et le jeu est pourtant en ligne : tant qu'aucune
+   * carte du paquet n'affirme quoi que ce soit d'historique, l'écran le dit lui-même.
+   *
+   * Déduit du contenu, jamais d'un drapeau : l'avertissement s'effacera de lui-même le
+   * jour où une carte attestée entrera dans le paquet. Un drapeau, on l'oublierait.
+   */
+  const toutInvente =
+    fin === null && regne.cartes.every((carte) => carte.verso.statut === 'invente');
+
   const bougeront: Niveau[] =
     carte === null || apercu === null
       ? []
@@ -110,6 +121,12 @@ export function EcranDeJeu({ regne, nom, langue, graine, depart, magasin }: Prop
           {indice}
         </p>
       )}
+
+      {toutInvente ? (
+        <p className="jeu-avertissement" data-testid="tout-invente">
+          {t.toutInvente}
+        </p>
+      ) : null}
     </main>
   );
 }

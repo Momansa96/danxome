@@ -34,6 +34,7 @@ export const en: Dictionnaire = {
       'Above, the jar: five levels to hold. One running dry ends your reign.',
       'Turn the card over to see whether the scene is attested, traditional or invented.',
     ],
+    toutInvente: 'These scenes are invented for the demonstration. The game makes no historical claim yet.',
   },
   reglages: {
     titre: 'Settings',
